@@ -4,6 +4,79 @@ const skillById = new Map(ORBIT_SKILLS.map((s) => [s.id, s]));
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ============================================================================
+// Custom Fool Logo Cursor (desktop fine pointer only, zero lag, R-39 affordance)
+// ============================================================================
+function initFoolCursor() {
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!finePointer || prefersReducedMotion) return;
+
+  const cursor = document.createElement('div');
+  cursor.className = 'fool-cursor';
+  cursor.id = 'fool-cursor';
+  cursor.setAttribute('aria-hidden', 'true');
+  cursor.innerHTML =
+    '<span class="fool-cursor-ring"></span>' +
+    '<span class="fool-cursor-ripple"></span>' +
+    '<img class="fool-cursor-img" src="assets/fool-logo.png" alt="" width="32" height="32">';
+  document.body.appendChild(cursor);
+
+  const ripple = cursor.querySelector('.fool-cursor-ripple');
+  const interactiveSelector =
+    'a[href], button:not(:disabled), summary, select:not(:disabled), label[for], [role="button"]:not([aria-disabled="true"]), .orrery-stage-window, .studio-canvas';
+
+  let enabled = false;
+
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      if (!enabled) {
+        enabled = true;
+        document.documentElement.classList.add('has-fool-cursor');
+      }
+      cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      cursor.classList.add('is-visible');
+
+      const target = e.target instanceof Element ? e.target.closest(interactiveSelector) : null;
+      cursor.classList.toggle('is-interactive', Boolean(target));
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'pointerdown',
+    (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+      cursor.classList.add('is-clicking');
+      if (ripple) {
+        ripple.classList.remove('is-burst');
+        void ripple.offsetWidth;
+        ripple.classList.add('is-burst');
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'pointerup',
+    () => {
+      cursor.classList.remove('is-clicking');
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('pointerleave', () => {
+    cursor.classList.remove('is-visible', 'is-clicking');
+  });
+
+  window.addEventListener('blur', () => {
+    cursor.classList.remove('is-visible', 'is-clicking');
+  });
+}
+
+initFoolCursor();
+
+// ============================================================================
 // Initial Loading Curtain (progressive text illumination + 0-100% counter)
 // ============================================================================
 function initPageLoader() {
