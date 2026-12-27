@@ -450,6 +450,122 @@ function drawPathwayConstellationTexture(kind) {
   return tex;
 }
 
+// Real-time GLSL domain-warped FBM volumetric Gray Fog smoke layer
+function createVolumetricFogLayer() {
+  const uniforms = {
+    uTime: { value: 0 },
+    uAspect: { value: window.innerWidth / Math.max(1, window.innerHeight) },
+    uOpacity: { value: 1.0 },
+    uScroll: { value: 0.0 },
+    uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+  };
+
+  const mat = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      precision mediump float;
+      varying vec2 vUv;
+
+      uniform float uTime;
+      uniform float uAspect;
+      uniform float uOpacity;
+      uniform float uScroll;
+      uniform vec2 uMouse;
+
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+          u.y
+        );
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.52;
+        mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p = rot * p * 2.02 + vec2(11.3, 7.1);
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = vUv;
+        vec2 p = vec2((uv.x - 0.5) * uAspect, uv.y);
+
+        // Gentle cursor turbulence nudge
+        vec2 mDiff = uv - uMouse;
+        float mDist = length(mDiff * vec2(uAspect, 1.0));
+        float mSwirl = smoothstep(0.36, 0.0, mDist) * 0.22;
+        p += vec2(-mDiff.y, mDiff.x) * mSwirl;
+
+        float t = uTime * 0.24;
+
+        // Layer 1: Foreground heavy billowing smoke sweeping across bottom & flanks
+        vec2 p1 = p * vec2(1.9, 2.35) + vec2(-t * 0.62, -t * 0.14 + uScroll * 0.35);
+        vec2 q1 = vec2(
+          fbm(p1 + vec2(0.0, 0.0)),
+          fbm(p1 + vec2(5.2, 1.3) + vec2(t * 0.26, -t * 0.12))
+        );
+        float smoke1 = fbm(p1 + 2.1 * q1 + vec2(-t * 0.35, t * 0.08));
+
+        // Layer 2: Counter-drifting wispy tendrils curling over the stone floor & stairs
+        vec2 p2 = p * vec2(2.7, 3.1) + vec2(t * 0.44, -t * 0.18 - uScroll * 0.25);
+        float smoke2 = fbm(p2 + 1.65 * q1.yx);
+
+        float billow = smoothstep(0.34, 0.86, smoke1 * 0.68 + smoke2 * 0.42);
+        float wisp = smoothstep(0.42, 0.9, smoke2);
+
+        // Concentrate thick smoke at bottom foreground and sweeping up left/right flanks
+        float bottomMask = smoothstep(0.56, 0.0, uv.y);
+        float sideFlanks = smoothstep(0.14, 0.52, abs(uv.x - 0.5)) * smoothstep(0.84, 0.08, uv.y);
+        // Subtle mid-horizon mist drifting between the distant Sefirah pillars
+        float pillarBand = smoothstep(0.24, 0.46, uv.y) * smoothstep(0.76, 0.48, uv.y) * 0.32;
+
+        // Keep center text pocket breathable for crisp WCAG AA readability
+        float centerClear = 1.0 - smoothstep(0.26, 0.04, length((uv - vec2(0.5, 0.36)) * vec2(1.1, 1.75))) * 0.45;
+
+        float density = (bottomMask * 0.88 + sideFlanks * 0.55 + pillarBand) * centerClear;
+        float alpha = clamp((billow * 0.42 + wisp * 0.18) * density * uOpacity, 0.0, 0.52);
+
+        // Authentic cool slate-silver Gray Fog palette matching Sefirah Castle
+        vec3 deepFog = vec3(0.27, 0.29, 0.37);
+        vec3 midFog  = vec3(0.49, 0.52, 0.61);
+        vec3 wispCol = vec3(0.68, 0.72, 0.80);
+        vec3 col = mix(deepFog, midFog, smoothstep(0.2, 0.75, smoke1));
+        col = mix(col, wispCol, wisp * 0.45);
+
+        gl_FragColor = vec4(col, alpha);
+      }
+    `,
+  });
+
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
+  mesh.position.set(0, 0, -2.2);
+  mesh.renderOrder = 1;
+  return { mesh, uniforms };
+}
+
 // Layered Gray Fog + drifting star-constellation Pathway sigils reactive to scroll
 function createGrayFogAndConstellations() {
   const group = new THREE.Group();
@@ -801,6 +917,10 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
   const nebula = createGrayFogAndConstellations();
   scene.add(nebula.group);
 
+  // Real-time GLSL rolling volumetric Gray Fog smoke layer
+  const volFog = createVolumetricFogLayer();
+  scene.add(volFog.mesh);
+
   // 7 True 3D Orbiting Skill Planets
   const orreryGroup = new THREE.Group();
   root.add(orreryGroup);
@@ -923,6 +1043,13 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h);
     emblemUniforms.uPixelRatio.value = dpr;
+
+    // Fit volumetric fog plane cleanly to the full camera frustum at z = -2.2
+    const fogDist = camera.position.z - volFog.mesh.position.z;
+    const fogH = 2 * Math.tan(((camera.fov * Math.PI) / 180) * 0.5) * fogDist;
+    volFog.mesh.scale.set(fogH * camera.aspect * 1.04, fogH * 1.04, 1);
+    volFog.uniforms.uAspect.value = camera.aspect;
+
     updateScrollTarget();
     cacheAnchors();
   }
@@ -1087,6 +1214,15 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
 
     const backdropTone = 1.0 - tToVoid * 0.34;
     const scrollShift = s * 3.4;
+
+    // Drive real-time volumetric Gray Fog smoke shader
+    volFog.uniforms.uTime.value = state.time;
+    volFog.uniforms.uScroll.value = s;
+    volFog.uniforms.uOpacity.value = 1.0 - tToVoid * 0.42;
+    if (Number.isFinite(pointerNdc.x) && Math.abs(pointerNdc.x) <= 1) {
+      volFog.uniforms.uMouse.value.x += ((pointerNdc.x * 0.5 + 0.5) - volFog.uniforms.uMouse.value.x) * smooth(4);
+      volFog.uniforms.uMouse.value.y += ((pointerNdc.y * 0.5 + 0.5) - volFog.uniforms.uMouse.value.y) * smooth(4);
+    }
 
     for (const f of nebula.fogSprites) {
       f.sprite.position.x = f.x + Math.sin(state.time * 0.16 + f.phase) * 0.65 + s * f.px;
