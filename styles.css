@@ -1493,6 +1493,126 @@ body.is-loading .intro-inner {
 }
 
 /* ==========================================================================
+   3D Commission Reviews (2-Row Moving Marquee)
+   ========================================================================== */
+.reviews-section {
+  overflow-x: clip;
+}
+
+.reviews-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.reviews-note {
+  margin: 0.75rem 0 0;
+  color: var(--color-ash);
+  font-size: 0.9375rem;
+  max-width: 54ch;
+}
+
+.marquee-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-x: clip;
+  mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 7%, #000000 93%, transparent 100%);
+}
+
+.marquee-row {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  flex-shrink: 0;
+  will-change: transform;
+}
+
+.marquee-left .marquee-track {
+  animation: marquee-scroll-left 42s linear infinite;
+}
+
+.marquee-right .marquee-track {
+  animation: marquee-scroll-right 46s linear infinite;
+}
+
+.marquee-shell:hover .marquee-track,
+.marquee-shell:focus-within .marquee-track,
+.marquee-shell.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100% - 1.25rem)); }
+}
+
+@keyframes marquee-scroll-right {
+  from { transform: translateX(calc(-100% - 1.25rem)); }
+  to { transform: translateX(0); }
+}
+
+.review-card {
+  width: clamp(290px, 31vw, 410px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 1.65rem;
+  border-radius: var(--radius-modal);
+  border: 1px solid var(--color-hairline);
+  background-color: rgba(8, 8, 14, 0.78);
+  transition: border-color 220ms ease, transform 260ms var(--ease-expo);
+}
+
+.review-card:hover {
+  border-color: rgba(255, 184, 41, 0.48);
+  transform: translateY(-2px);
+}
+
+.review-top {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.review-emblem {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.review-tag {
+  color: var(--color-iris-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.review-quote {
+  margin: 0;
+  color: var(--color-bone);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.review-author {
+  margin: auto 0 0;
+  color: var(--color-ash);
+  font-size: 0.875rem;
+}
+
+/* ==========================================================================
    Experience Timeline (Open on void, simple solid hairline, NO gradients)
    ========================================================================== */
 .timeline {
@@ -1744,7 +1864,8 @@ body.is-loading .intro-inner {
     transform: none;
   }
 
-  .skills-track {
+  .skills-track,
+  .marquee-track {
     animation: none !important;
   }
 

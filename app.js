@@ -515,6 +515,26 @@ if (skillsMarquee && skillsMarqueeToggle) {
 }
 
 // ============================================================================
+// Moving 3D Reviews Marquee Pause/Resume Control (R-39)
+// ============================================================================
+const reviewsMarquee = document.getElementById('reviews-marquee');
+const reviewsMarqueeToggle = document.getElementById('marquee-toggle');
+
+if (reviewsMarquee && reviewsMarqueeToggle) {
+  let reviewsPaused = Boolean(prefersReducedMotion);
+  const syncReviewsMarquee = () => {
+    reviewsMarquee.classList.toggle('is-paused', reviewsPaused);
+    reviewsMarqueeToggle.setAttribute('aria-pressed', String(reviewsPaused));
+    reviewsMarqueeToggle.textContent = reviewsPaused ? 'Resume reviews' : 'Pause reviews';
+  };
+  syncReviewsMarquee();
+  reviewsMarqueeToggle.addEventListener('click', () => {
+    reviewsPaused = !reviewsPaused;
+    syncReviewsMarquee();
+  });
+}
+
+// ============================================================================
 // Bi-Directional Staggered Scroll Reveals + Portrait Parallax
 // ============================================================================
 document.querySelectorAll('[data-stagger]').forEach((group) => {
