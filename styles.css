@@ -765,14 +765,14 @@ body.is-subpage #fool-universe {
   color: var(--color-silver);
 }
 
-@media (max-height: 700px) {
+@media (min-width: 981px) and (max-height: 700px) {
   .tarot-overlay {
     padding: 0.75rem 1.25rem;
   }
 
   .fool-tarot-card {
-    width: auto;
-    height: min(450px, calc(100dvh - 2rem));
+    width: clamp(190px, 34dvh, 252px);
+    height: auto;
   }
 
   .tarot-panel {
@@ -1981,7 +1981,17 @@ body.is-loading .intro-inner {
   }
 
   .fool-tarot-card {
-    width: 185px;
+    width: 175px;
+    height: auto;
+  }
+
+  .tarot-overlay {
+    align-items: start;
+  }
+
+  .tarot-panel {
+    max-height: none;
+    overflow-y: visible;
   }
 
   .orrery-stage-window {
@@ -2025,8 +2035,17 @@ body.is-loading .intro-inner {
     gap: 1.75rem;
   }
 
+  .tarot-overlay {
+    padding: 0.85rem;
+  }
+
+  .tarot-stage {
+    gap: 0.85rem;
+  }
+
   .fool-tarot-card {
-    width: 120px;
+    width: 136px;
+    height: auto;
   }
 
   .orrery-controls {
