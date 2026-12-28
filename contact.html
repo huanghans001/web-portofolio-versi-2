@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience &amp; Contact | HANDIKA PUTRA DEWA</title>
+  <link rel="icon" type="image/png" href="assets/fool-favicon.png">
+  <meta name="description" content="Experience chronicle (Freelance 3D Designer, KPU Informatika, HMIF UNDIP) and direct contact channels for Handika Putra Dewa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-subpage">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="webgl-backdrop" aria-hidden="true">
+    <img
+      class="sefirah-bg-img"
+      id="sefirah-bg-img"
+      src="assets/sefirah-castle-bg.jpg?v=2"
+      alt=""
+      width="2560"
+      height="1440"
+    >
+    <div class="sefirah-bg-scrim subpage-scrim" id="sefirah-bg-scrim"></div>
+    <canvas id="fool-universe"></canvas>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="nav-bar">
+      <a class="brand" href="index.html" aria-label="Handika Putra Dewa, home">
+        <img class="brand-mark" src="assets/fool-logo.png" alt="" width="30" height="30">
+        <span class="brand-name">HANDIKA</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Primary pages">
+          <a class="header-link" href="index.html">Overview</a>
+          <a class="header-link" href="work.html">Work &amp; Rates</a>
+          <a class="header-link is-current" href="contact.html" aria-current="page">Experience &amp; Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="tarot-menu-trigger"
+          id="tarot-menu-btn"
+          aria-expanded="false"
+          aria-controls="tarot-menu-overlay"
+          aria-haspopup="dialog"
+        >
+          <span class="trigger-card-icon" aria-hidden="true">
+            <svg width="14" height="20" viewBox="0 0 16 22" fill="none">
+              <rect x="1" y="1" width="14" height="20" rx="2" stroke="#d4a24c" stroke-width="1.3"/>
+              <rect x="3.2" y="3.2" width="9.6" height="15.6" rx="1" stroke="#c9cdd6" stroke-width="0.9"/>
+              <path d="M8 6.5L10.4 11L8 15.5L5.6 11L8 6.5Z" fill="#d4a24c"/>
+            </svg>
+          </span>
+          <span class="trigger-label">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div
+    class="tarot-overlay"
+    id="tarot-menu-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tarot-menu-title"
+    hidden
+  >
+    <div class="tarot-backdrop" id="tarot-backdrop"></div>
+    <div class="tarot-dialog">
+      <div class="tarot-stage">
+        <div class="tarot-card-column">
+          <button
+            type="button"
+            class="fool-tarot-card"
+            id="fool-tarot-card"
+            aria-pressed="false"
+            aria-label="The Fool Tarot Card. Activate to flip between front and back."
+          >
+            <span class="tarot-card-inner">
+              <span class="tarot-face tarot-front">
+                <img
+                  class="tarot-art-img"
+                  src="assets/fool-tarot-card.jpg"
+                  alt="The Fool Tarot Card artwork"
+                  width="576"
+                  height="1024"
+                >
+              </span>
+
+              <span class="tarot-face tarot-back" aria-hidden="true">
+                <svg class="tarot-filigree" viewBox="0 0 260 462" fill="none">
+                  <rect x="8" y="8" width="244" height="446" rx="14" stroke="#d4a24c" stroke-width="1.5" stroke-opacity="0.82"/>
+                  <rect x="18" y="18" width="224" height="426" rx="9" stroke="#c94f5d" stroke-width="1" stroke-opacity="0.55"/>
+                  <circle cx="130" cy="231" r="82" stroke="#d4a24c" stroke-width="1.2" stroke-opacity="0.5"/>
+                  <circle cx="130" cy="231" r="58" stroke="#c9cdd6" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.55"/>
+                  <polygon points="130,133 206,269 54,269" stroke="#d4a24c" stroke-width="1" stroke-opacity="0.5"/>
+                  <polygon points="130,329 206,193 54,193" stroke="#c94f5d" stroke-width="1" stroke-opacity="0.5"/>
+                  <line x1="130" y1="36" x2="130" y2="426" stroke="#d4a24c" stroke-width="0.8" stroke-opacity="0.35"/>
+                  <circle cx="130" cy="231" r="14" stroke="#d4a24c" stroke-width="1.5"/>
+                  <circle cx="130" cy="231" r="4" fill="#c94f5d"/>
+                </svg>
+                <span class="tarot-back-caption">Sefirah Castle, Sequence 0</span>
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="tarot-panel">
+          <div class="tarot-topbar">
+            <span class="tarot-header-label" id="tarot-menu-title">The Fool Navigation</span>
+            <button type="button" class="pill-control tarot-close-btn" id="tarot-close-btn" aria-label="Close Tarot menu">
+              Close
+            </button>
+          </div>
+
+          <nav class="tarot-options" aria-label="Tarot menu destinations">
+            <a class="tarot-option" href="index.html" style="--opt-i: 0">
+              <span class="opt-num">0</span>
+              <span class="opt-main">
+                <span class="opt-title">Home</span>
+                <span class="opt-sub">The Fool Emblem and Opening</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="index.html#observer" style="--opt-i: 1">
+              <span class="opt-num">I</span>
+              <span class="opt-main">
+                <span class="opt-title">The Observer</span>
+                <span class="opt-sub">Background and Informatics UNDIP</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="index.html#craft-orbits" style="--opt-i: 2">
+              <span class="opt-num">II</span>
+              <span class="opt-main">
+                <span class="opt-title">Skills &amp; Orbits</span>
+                <span class="opt-sub">Blender, 3ds Max and Code Stack</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="work.html" style="--opt-i: 3">
+              <span class="opt-num">III</span>
+              <span class="opt-main">
+                <span class="opt-title">Projects &amp; 3D Studio</span>
+                <span class="opt-sub">Interactive Viewport and Shipped Web</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="work.html#commissions" style="--opt-i: 4">
+              <span class="opt-num">IV</span>
+              <span class="opt-main">
+                <span class="opt-title">3D Rates</span>
+                <span class="opt-sub">Props, Characters and Full Maps</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="index.html#client-notes" style="--opt-i: 5">
+              <span class="opt-num">V</span>
+              <span class="opt-main">
+                <span class="opt-title">3D Reviews</span>
+                <span class="opt-sub">Commission Feedback Strip</span>
+              </span>
+            </a>
+            <a class="tarot-option" href="contact.html#chronicle" style="--opt-i: 6">
+              <span class="opt-num">VI</span>
+              <span class="opt-main">
+                <span class="opt-title">Experience</span>
+                <span class="opt-sub">Freelance 3D, KPU and HMIF UNDIP</span>
+              </span>
+            </a>
+            <a class="tarot-option tarot-option-cta" href="contact.html" style="--opt-i: 7">
+              <span class="opt-num">VII</span>
+              <span class="opt-main">
+                <span class="opt-title">Let's talk</span>
+                <span class="opt-sub">Email, WhatsApp and Socials</span>
+              </span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" class="subpage-main">
+    <section class="section contact-section" id="direct-signal" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-lead reveal is-visible" data-reveal="clip-up">
+          <p class="section-context">Direct Signal</p>
+          <h1 class="subpage-title" id="contact-title">Let's talk.</h1>
+          <p class="body-text">
+            Available for freelance 3D commissions, web projects, and Informatics collaborations.
+          </p>
+          <div class="contact-primary-actions">
+            <a class="pill-primary" href="mailto:handikapdewa@gmail.com">Send an Email</a>
+            <a
+              class="pill-link"
+              href="https://wa.me/6282221744447"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Message on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-channels reveal is-visible" data-reveal="zoom-blur" data-stagger>
+          <div class="channel-row">
+            <div class="channel-info">
+              <span class="channel-label">Email</span>
+              <a class="channel-value" href="mailto:handikapdewa@gmail.com">handikapdewa@gmail.com</a>
+            </div>
+            <button type="button" class="pill-control copy-btn" data-copy="handikapdewa@gmail.com" data-label="Email">
+              Copy
+            </button>
+          </div>
+
+          <div class="channel-row">
+            <div class="channel-info">
+              <span class="channel-label">Phone / WhatsApp</span>
+              <a class="channel-value" href="tel:+6282221744447">0822-2174-4447</a>
+            </div>
+            <button type="button" class="pill-control copy-btn" data-copy="082221744447" data-label="Phone number">
+              Copy
+            </button>
+          </div>
+
+          <div class="channel-row">
+            <div class="channel-info">
+              <span class="channel-label">GitHub</span>
+              <a class="channel-value" href="https://github.com/huanghans001" target="_blank" rel="noopener noreferrer">
+                github.com/huanghans001
+              </a>
+            </div>
+          </div>
+
+          <div class="channel-row">
+            <div class="channel-info">
+              <span class="channel-label">LinkedIn</span>
+              <a
+                class="channel-value"
+                href="https://www.linkedin.com/in/handika-putra-dewa-a84464372?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Handika Putra Dewa
+              </a>
+            </div>
+          </div>
+
+          <div class="channel-row">
+            <div class="channel-info">
+              <span class="channel-label">Instagram</span>
+              <a class="channel-value" href="https://www.instagram.com/hanptr.png/" target="_blank" rel="noopener noreferrer">
+                @hanptr.png
+              </a>
+            </div>
+          </div>
+
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience-section" id="chronicle" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-intro reveal" data-reveal="clip-up">
+          <p class="section-context">Chronicle</p>
+          <h2 id="experience-title">Experience.</h2>
+        </div>
+
+        <ol class="timeline" data-stagger>
+          <li class="timeline-row reveal" data-reveal="timeline-step">
+            <div class="timeline-period">2021 to Present</div>
+            <div class="timeline-detail">
+              <h3>Freelance 3D Designer</h3>
+              <span class="timeline-org">Independent Practice, Blender &amp; 3ds Max</span>
+              <p class="body-text">
+                Handling independent 3D modeling, custom character design, hard-surface props, and modular environment maps from greybox concept blocking through final UV packing, PBR material work, and rendered client deliveries.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal" data-reveal="timeline-step">
+            <div class="timeline-period">UNDIP Informatics</div>
+            <div class="timeline-detail">
+              <h3>Komisi Pemilihan Umum Informatika (KPU Informatika)</h3>
+              <span class="timeline-org">Department of Informatics, Universitas Diponegoro</span>
+              <p class="body-text">
+                Student election operations and departmental governance.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal" data-reveal="timeline-step">
+            <div class="timeline-period">UNDIP Informatics</div>
+            <div class="timeline-detail">
+              <h3>Himpunan Mahasiswa Informatika (HMIF)</h3>
+              <span class="timeline-org">Department of Informatics, Universitas Diponegoro</span>
+              <p class="body-text">
+                Active member in the Informatics Student Association.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-row reveal" data-reveal="timeline-step">
+            <div class="timeline-period">Semester 3, Ongoing</div>
+            <div class="timeline-detail">
+              <h3>Undergraduate in Informatics (Informatika)</h3>
+              <span class="timeline-org">Universitas Diponegoro (UNDIP)</span>
+              <p class="body-text">
+                Core computer science coursework in algorithms, data structures, and web systems.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/fool-logo.png" alt="" width="24" height="24">
+        <span class="footer-copy">HANDIKA PUTRA DEWA, Informatics UNDIP</span>
+      </div>
+      <span class="footer-motif">Above the gray fog, every piece is visible.</span>
+      <div class="footer-links">
+        <a class="pill-link" href="index.html">Overview</a>
+        <a class="pill-link" href="work.html">Work &amp; Rates</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

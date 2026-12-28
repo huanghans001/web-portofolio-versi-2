@@ -14,7 +14,6 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Initial Loading Curtain -->
   <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
     <div class="loader-top">
       <div class="loader-brand">
@@ -36,7 +35,6 @@
     </div>
   </div>
 
-  <!-- Full-viewport Sefirah Castle Backdrop + Three.js WebGL Fog & Star Constellations -->
   <div class="webgl-backdrop" aria-hidden="true">
     <img
       class="sefirah-bg-img"
@@ -51,35 +49,41 @@
     <canvas id="fool-universe"></canvas>
   </div>
 
-  <!-- Floating Header (no background bar, no borders) -->
   <header class="site-header" id="top">
     <div class="nav-bar">
-      <a class="brand" href="#intro" aria-label="Handika Putra Dewa, back to top">
+      <a class="brand" href="index.html" aria-label="Handika Putra Dewa, home">
         <img class="brand-mark" src="assets/fool-logo.png" alt="" width="30" height="30">
         <span class="brand-name">HANDIKA</span>
       </a>
 
-      <button
-        type="button"
-        class="tarot-menu-trigger"
-        id="tarot-menu-btn"
-        aria-expanded="false"
-        aria-controls="tarot-menu-overlay"
-        aria-haspopup="dialog"
-      >
-        <span class="trigger-card-icon" aria-hidden="true">
-          <svg width="14" height="20" viewBox="0 0 16 22" fill="none">
-            <rect x="1" y="1" width="14" height="20" rx="2" stroke="#d4a24c" stroke-width="1.3"/>
-            <rect x="3.2" y="3.2" width="9.6" height="15.6" rx="1" stroke="#c9cdd6" stroke-width="0.9"/>
-            <path d="M8 6.5L10.4 11L8 15.5L5.6 11L8 6.5Z" fill="#d4a24c"/>
-          </svg>
-        </span>
-        <span class="trigger-label">Menu</span>
-      </button>
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Primary pages">
+          <a class="header-link is-current" href="index.html" aria-current="page">Overview</a>
+          <a class="header-link" href="work.html">Work &amp; Rates</a>
+          <a class="header-link" href="contact.html">Experience &amp; Contact</a>
+        </nav>
+
+        <button
+          type="button"
+          class="tarot-menu-trigger"
+          id="tarot-menu-btn"
+          aria-expanded="false"
+          aria-controls="tarot-menu-overlay"
+          aria-haspopup="dialog"
+        >
+          <span class="trigger-card-icon" aria-hidden="true">
+            <svg width="14" height="20" viewBox="0 0 16 22" fill="none">
+              <rect x="1" y="1" width="14" height="20" rx="2" stroke="#d4a24c" stroke-width="1.3"/>
+              <rect x="3.2" y="3.2" width="9.6" height="15.6" rx="1" stroke="#c9cdd6" stroke-width="0.9"/>
+              <path d="M8 6.5L10.4 11L8 15.5L5.6 11L8 6.5Z" fill="#d4a24c"/>
+            </svg>
+          </span>
+          <span class="trigger-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- 3D Fool Tarot Card Navigation Modal -->
   <div
     class="tarot-overlay"
     id="tarot-menu-overlay"
@@ -137,60 +141,60 @@
           </div>
 
           <nav class="tarot-options" aria-label="Tarot menu destinations">
-            <a class="tarot-option" href="#intro" style="--opt-i: 0">
+            <a class="tarot-option" href="index.html" style="--opt-i: 0">
               <span class="opt-num">0</span>
               <span class="opt-main">
                 <span class="opt-title">Home</span>
                 <span class="opt-sub">The Fool Emblem and Opening</span>
               </span>
             </a>
-            <a class="tarot-option" href="#about" style="--opt-i: 1">
+            <a class="tarot-option" href="index.html#observer" style="--opt-i: 1">
               <span class="opt-num">I</span>
               <span class="opt-main">
-                <span class="opt-title">About</span>
-                <span class="opt-sub">The Observer, Informatics UNDIP</span>
+                <span class="opt-title">The Observer</span>
+                <span class="opt-sub">Background and Informatics UNDIP</span>
               </span>
             </a>
-            <a class="tarot-option" href="#skills" style="--opt-i: 2">
+            <a class="tarot-option" href="index.html#craft-orbits" style="--opt-i: 2">
               <span class="opt-num">II</span>
               <span class="opt-main">
-                <span class="opt-title">Skills</span>
-                <span class="opt-sub">Blender, 3ds Max &amp; Code Stack</span>
+                <span class="opt-title">Skills &amp; Orbits</span>
+                <span class="opt-sub">Blender, 3ds Max and Code Stack</span>
               </span>
             </a>
-            <a class="tarot-option" href="#work" style="--opt-i: 3">
+            <a class="tarot-option" href="work.html" style="--opt-i: 3">
               <span class="opt-num">III</span>
               <span class="opt-main">
-                <span class="opt-title">Projects</span>
-                <span class="opt-sub">3D Studio Viewport &amp; Shipped Web</span>
+                <span class="opt-title">Projects &amp; 3D Studio</span>
+                <span class="opt-sub">Interactive Viewport and Shipped Web</span>
               </span>
             </a>
-            <a class="tarot-option" href="#rates" style="--opt-i: 4">
+            <a class="tarot-option" href="work.html#commissions" style="--opt-i: 4">
               <span class="opt-num">IV</span>
               <span class="opt-main">
                 <span class="opt-title">3D Rates</span>
-                <span class="opt-sub">Props, Characters &amp; Full Maps</span>
+                <span class="opt-sub">Props, Characters and Full Maps</span>
               </span>
             </a>
-            <a class="tarot-option" href="#reviews" style="--opt-i: 5">
+            <a class="tarot-option" href="index.html#client-notes" style="--opt-i: 5">
               <span class="opt-num">V</span>
               <span class="opt-main">
-                <span class="opt-title">Reviews</span>
-                <span class="opt-sub">3D Commission Feedback</span>
+                <span class="opt-title">3D Reviews</span>
+                <span class="opt-sub">Commission Feedback Strip</span>
               </span>
             </a>
-            <a class="tarot-option" href="#experience" style="--opt-i: 6">
+            <a class="tarot-option" href="contact.html#chronicle" style="--opt-i: 6">
               <span class="opt-num">VI</span>
               <span class="opt-main">
                 <span class="opt-title">Experience</span>
-                <span class="opt-sub">Freelance 3D, KPU &amp; HMIF UNDIP</span>
+                <span class="opt-sub">Freelance 3D, KPU and HMIF UNDIP</span>
               </span>
             </a>
-            <a class="tarot-option tarot-option-cta" href="#contact" style="--opt-i: 7">
+            <a class="tarot-option tarot-option-cta" href="contact.html" style="--opt-i: 7">
               <span class="opt-num">VII</span>
               <span class="opt-main">
                 <span class="opt-title">Let's talk</span>
-                <span class="opt-sub">Email, WhatsApp &amp; Socials</span>
+                <span class="opt-sub">Email, WhatsApp and Socials</span>
               </span>
             </a>
           </nav>
@@ -200,8 +204,7 @@
   </div>
 
   <main id="main-content">
-    <!-- Screen 1: Asymmetric Editorial Opening Cover with 3D Fool Pathway Emblem -->
-    <section class="intro-cover" id="intro" aria-labelledby="intro-title">
+    <section class="intro-cover" id="sefirah-cover" aria-labelledby="intro-title">
       <div class="container intro-inner">
         <div
           class="intro-emblem-slot"
@@ -212,15 +215,13 @@
         <div class="intro-footer-band">
           <div class="intro-identity">
             <h1 class="intro-title" id="intro-title">HANDIKA PUTRA DEWA</h1>
-            <p class="intro-role">3D Designer and Informatics Undergraduate</p>
-            <p class="intro-sub">
-              Crafting 3D characters, props, environments, and web interfaces from Semarang, Indonesia.
-            </p>
+            <p class="intro-role">3D Designer &amp; Informatics</p>
+            <p class="intro-sub">Semarang, Indonesia. Freelance since 2021.</p>
           </div>
 
           <div class="intro-actions">
-            <a class="pill-primary" href="#contact">Let's talk</a>
-            <a class="intro-scroll" href="#fool-stage" aria-label="Scroll down to interactive 3D Fool Pathway stage">
+            <a class="pill-primary" href="work.html">Explore Work &amp; Rates</a>
+            <a class="intro-scroll" href="#fool-orrery" aria-label="Scroll down to interactive 3D Fool Pathway stage">
               <span>Enter the Fog</span>
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M4 6.5L8 10.5L12 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -231,21 +232,20 @@
       </div>
     </section>
 
-    <!-- Screen 2: Interactive 3D Fool Pathway Stage (Emblem glides here on scroll) -->
-    <section class="section fool-stage-section" id="fool-stage" aria-labelledby="stage-title">
+    <section class="section fool-stage-section" id="fool-orrery" aria-labelledby="stage-title">
       <div class="container hero-grid">
         <div class="hero-copy reveal" data-reveal="left">
           <p class="section-context">Informatics UNDIP, 3D Designer since 2021</p>
           <h2 class="stage-heading" id="stage-title">THE FOOL STAGE.</h2>
           <p class="hero-lead">
-            Freelance 3D designer shaping characters, assets, and worlds in Blender and 3ds Max since 2021, while studying Informatics at Universitas Diponegoro.
+            Freelance 3D artist working across Blender and 3ds Max since 2021, building characters, props, and large environments while studying Informatics at Universitas Diponegoro.
           </p>
           <blockquote class="fool-motto">
             "Some play gods. Some play heroes. I chose to play the Fool... just to see the entire game."
           </blockquote>
           <div class="hero-actions">
-            <a class="pill-primary" href="#work">View Selected Work</a>
-            <a class="pill-link" href="#rates">3D Commission Rates</a>
+            <a class="pill-primary" href="work.html">View Selected Work</a>
+            <a class="pill-link" href="work.html#commissions">3D Commission Rates</a>
           </div>
         </div>
 
@@ -257,11 +257,11 @@
             aria-label="Interactive 3D Fool Pathway emblem orbited by seven skill planets. Drag to rotate, or select a skill below."
           >
             <div class="orrery-fallback" id="orrery-fallback" hidden>
-              <p>WebGL 3D view is unavailable in this browser. Inspect the skills below.</p>
+              <p>WebGL unavailable.</p>
             </div>
             <noscript>
               <div class="orrery-fallback">
-                <p>Enable JavaScript to interact with the 3D Fool Pathway emblem and orbiting skills.</p>
+                <p>Enable JavaScript for the 3D Fool Pathway stage.</p>
               </div>
             </noscript>
           </div>
@@ -270,7 +270,7 @@
             <div class="orrery-readout" id="orrery-readout" aria-live="polite">
               <span class="readout-tag" id="readout-tag">Sefirah Center / Fool Emblem</span>
               <p class="readout-detail" id="readout-detail">
-                Drag the emblem to rotate in 3D, or pick a planet below.
+                Drag to rotate, or click a planet.
               </p>
             </div>
             <div class="hud-buttons">
@@ -292,14 +292,13 @@
       </div>
     </section>
 
-    <!-- About (Borderless typography floating directly on the void) -->
-    <section class="section about-section" id="about" aria-labelledby="about-title">
+    <section class="section about-section" id="observer" aria-labelledby="observer-title">
       <div class="container about-grid">
         <figure class="portrait-column reveal" data-reveal="portal">
           <div class="portrait-wrap">
             <img
               src="assets/handika-portrait.jpg?v=4"
-              alt="Portrait of Handika Putra Dewa wearing glasses and a white collared shirt in front of the glowing Fool Pathway emblem"
+              alt="Portrait of Handika Putra Dewa wearing glasses and a white collared shirt in front of the Fool Pathway emblem"
               width="832"
               height="1248"
               fetchpriority="high"
@@ -313,26 +312,25 @@
 
         <div class="about-body reveal" data-reveal="clip-up">
           <p class="section-context">The Observer</p>
-          <h2 id="about-title">Seeing the whole board before making a move.</h2>
+          <h2 id="observer-title">Seeing the whole board before making a move.</h2>
           <p class="body-text">
-            I started working in 3D design as a freelancer in 2021, turning rough concepts into structured objects, characters, and environments using Blender and 3ds Max. That discipline taught me to think in space, light, and composition long before writing a line of code.
-          </p>
-          <p class="body-text">
-            Now in my third semester of Informatics at Universitas Diponegoro (UNDIP), I pair that visual foundation with software engineering fundamentals across Python, C++, and web development, alongside student governance at KPU Informatika and HMIF.
+            I began taking freelance 3D work in 2021, turning rough briefs into production-ready props, stylized characters, and full architectural or game maps in Blender and 3ds Max. Working directly with clients over the last few years trained me to read silhouette, lighting mood, topology flow, and polygon budgets together rather than treating art and technical constraints as separate problems. Now in my third semester of Informatics at Universitas Diponegoro (UNDIP), I am pairing that spatial foundation with computer science fundamentals across Python, C++, and interactive web engineering, while staying active in student governance through Komisi Pemilihan Umum Informatika and Himpunan Mahasiswa Informatika (HMIF).
           </p>
           <p class="about-note">
-            Inspired by the quiet patience of the Fool Pathway, I prefer understanding the entire system before choosing the cleanest move.
+            Study the whole system first. Then make the cleanest move.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Skills: Kinetic 3-Row Typography Marquee + Open Craft Summary -->
-    <section class="section skills-section" id="skills" aria-labelledby="skills-title">
+    <section class="section skills-section" id="craft-orbits" aria-labelledby="skills-title">
       <div class="container skills-header reveal" data-reveal="clip-up">
         <div>
-          <p class="section-context">Arsenal and Orbits</p>
-          <h2 id="skills-title">Deep roots in 3D, expanding into code.</h2>
+          <p class="section-context">Tools and Production Stack</p>
+          <h2 id="skills-title">3D characters, props, and maps in Blender and 3ds Max, paired with web software.</h2>
+          <p class="body-text skills-lead">
+            Freelancing in 3D modeling since 2021 for game assets and visual scenes, while building full-stack web applications and interactive sites with Next.js, JavaScript, Python, and C++.
+          </p>
         </div>
         <div class="skills-header-actions">
           <button type="button" class="pill-control" id="skills-marquee-toggle" aria-pressed="false">
@@ -345,7 +343,6 @@
       </div>
 
       <div class="skills-marquee-shell reveal" data-reveal="zoom-blur" id="skills-marquee" aria-label="Core and technical skills">
-        <!-- Row 1: Left -->
         <div class="skills-row skills-left">
           <div class="skills-track">
             <span class="skill-word is-core-word" data-orbit-link="blender">BLENDER</span>
@@ -377,7 +374,6 @@
           </div>
         </div>
 
-        <!-- Row 2: Right -->
         <div class="skills-row skills-right">
           <div class="skills-track">
             <span class="skill-word" data-orbit-link="python">PYTHON</span>
@@ -413,7 +409,6 @@
           </div>
         </div>
 
-        <!-- Row 3: Left (slower) -->
         <div class="skills-row skills-left-slow">
           <div class="skills-track">
             <span class="skill-word is-core-word" data-orbit-link="blender">BLENDER</span>
@@ -455,214 +450,26 @@
           <span class="note-kicker">Core Craft, since 2021</span>
           <h3>Blender &amp; 3ds Max</h3>
           <p class="body-text">
-            Primary tools for 3D character sculpting, prop modeling, structured geometry, lighting, and environment maps across freelance commissions.
+            Characters, props, lighting, and modular 3D maps built for real-time engines and rendered client showcases.
           </p>
         </div>
         <div class="skill-note-col reveal" data-reveal="skew-right" data-orbit-link="python">
           <span class="note-kicker">Exploring at Informatics UNDIP</span>
           <h3>Python, C++ &amp; Web</h3>
           <p class="body-text">
-            Building software foundations through data structures, algorithms, interactive HTML/JavaScript applications, Figma wireframes, and Git workflows.
+            Algorithms, HTML/JS apps, Figma, and Git.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Projects (Open layout, shapes only on interactive links & buttons) -->
-    <section class="section work-section" id="work" aria-labelledby="work-title">
-      <div class="container">
-        <div class="work-header reveal" data-reveal="clip-up">
-          <div>
-            <p class="section-context">Projections and Shipped Code</p>
-            <h2 id="work-title">Selected work.</h2>
-          </div>
-
-          <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
-            <button type="button" class="filter-btn" data-filter="3d" aria-pressed="false">3D Design</button>
-          </div>
-        </div>
-
-        <p class="filter-status" id="filter-status" aria-live="polite">Showing 3 items</p>
-
-        <div class="work-list" id="work-list" data-stagger>
-          <article class="work-featured reveal" data-reveal="flip-3d" data-category="3d">
-            <div class="work-studio-visual">
-              <canvas
-                id="mini-studio-canvas"
-                class="studio-canvas"
-                width="520"
-                height="325"
-                aria-label="Interactive 3D studio mesh preview with Sefirah, Wireframe, and Solid shading modes. Drag to spin."
-              ></canvas>
-              <div class="viewport-toolbar" role="group" aria-label="3D viewport shading mode">
-                <button type="button" class="vp-btn is-active" data-vp-mode="sefirah" aria-pressed="true">Sefirah</button>
-                <button type="button" class="vp-btn" data-vp-mode="wireframe" aria-pressed="false">Wireframe</button>
-                <button type="button" class="vp-btn" data-vp-mode="solid" aria-pressed="false">Solid</button>
-              </div>
-            </div>
-
-            <div class="work-content">
-              <p class="work-type">3D Design, Freelance (2021 to Present)</p>
-              <h3>3D Design &amp; Modeling Commissions</h3>
-              <p class="body-text">
-                Independent 3D commissions in Blender and 3ds Max covering static props, original characters, and full 3D maps. Drag the viewport to inspect shading; private render samples are shared on request.
-              </p>
-              <div class="work-footer">
-                <span class="work-stack">Blender, 3ds Max, Props, Characters and Maps</span>
-                <a class="pill-link" href="#rates">See 3D Rates</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="work-row reveal" data-reveal="skew-left" data-category="web">
-            <div class="work-row-main">
-              <span class="work-type">Web Application, Vercel</span>
-              <h3>Informatics Web Final Project</h3>
-              <p class="body-text">
-                Live web application built for a university Web Development final project (Tugas Besar) and deployed on Vercel.
-              </p>
-            </div>
-            <div class="work-row-action">
-              <span class="work-stack">HTML, CSS, JavaScript</span>
-              <a
-                class="pill-link"
-                href="https://tubes-webss-gfojhpbvf-orang-dengan-genetik-juara.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Open Live Site
-              </a>
-            </div>
-          </article>
-
-          <article class="work-row reveal" data-reveal="skew-right" data-category="web">
-            <div class="work-row-main">
-              <span class="work-type">Web Repository, Entrepreneurship</span>
-              <h3>KWU-KOSTSYNC</h3>
-              <p class="body-text">
-                Boarding house (kost) management web project developed for a university Entrepreneurship (KWU) course.
-              </p>
-            </div>
-            <div class="work-row-action">
-              <span class="work-stack">Web, GitHub</span>
-              <a
-                class="pill-link"
-                href="https://github.com/huanghans001/KWU-KOSTSYNC"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View on GitHub
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="work-empty" id="work-empty" hidden>
-          <p>No projects match this filter yet. Switch back to All to see every item.</p>
-          <button type="button" class="pill-control" id="reset-filter-btn">Show all work</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3D Commission Rates (Minimalist Interactive Rows, no card boxes) -->
-    <section class="section rates-section" id="rates" aria-labelledby="rates-title">
-      <div class="container">
-        <div class="section-intro reveal" data-reveal="clip-up">
-          <p class="section-context">3D Commissions</p>
-          <h2 id="rates-title">Services &amp; rates.</h2>
-          <p class="body-text rates-lead">
-            Final quotes depend on polygon budget, material complexity, and timeline. Built in Blender or 3ds Max.
-          </p>
-        </div>
-
-        <div class="service-list" data-stagger>
-          <article class="service-row reveal" data-reveal="skew-left">
-            <div class="service-main">
-              <h3 class="service-title">
-                <span>3D Props &amp; Assets</span>
-                <span class="service-dot" aria-hidden="true"></span>
-              </h3>
-              <p class="service-desc">
-                Standalone items, game props, architectural elements, and product objects with clean UV and PBR textures.
-              </p>
-            </div>
-            <div class="service-meta">
-              <p class="service-price">$10 - $500</p>
-              <span class="service-unit">USD per asset</span>
-              <a
-                class="pill-link"
-                href="https://wa.me/6282221744447?text=Hi%20Handika%2C%20I%20would%20like%20to%20discuss%20a%203D%20Prop%20%2F%20Asset%20commission."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Discuss the project
-              </a>
-            </div>
-          </article>
-
-          <article class="service-row reveal" data-reveal="skew-right">
-            <div class="service-main">
-              <h3 class="service-title">
-                <span>3D Character Design</span>
-                <span class="service-dot" aria-hidden="true"></span>
-              </h3>
-              <p class="service-desc">
-                Original or concept-based 3D characters sculpted and modeled with clean deformation-ready topology.
-              </p>
-            </div>
-            <div class="service-meta">
-              <p class="service-price">$200 - $1,000</p>
-              <span class="service-unit">USD per character</span>
-              <a
-                class="pill-link"
-                href="https://wa.me/6282221744447?text=Hi%20Handika%2C%20I%20would%20like%20to%20discuss%20a%203D%20Character%20commission."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Discuss the project
-              </a>
-            </div>
-          </article>
-
-          <article class="service-row reveal" data-reveal="skew-left">
-            <div class="service-main">
-              <h3 class="service-title">
-                <span>3D Maps &amp; Environments</span>
-                <span class="service-dot" aria-hidden="true"></span>
-              </h3>
-              <p class="service-desc">
-                Large-scale game maps, architectural worlds, modular kits, and atmospheric lighting scenes.
-              </p>
-            </div>
-            <div class="service-meta">
-              <p class="service-price">$1,000 - $7,000</p>
-              <span class="service-unit">USD per map</span>
-              <a
-                class="pill-link"
-                href="https://wa.me/6282221744447?text=Hi%20Handika%2C%20I%20would%20like%20to%20discuss%20a%203D%20Map%20%2F%20Environment%20commission."
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Discuss the project
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3D Commission Reviews (2-Row Moving Marquee) -->
-    <section class="section reviews-section" id="reviews" aria-labelledby="reviews-title">
+    <section class="section reviews-section" id="client-notes" aria-labelledby="reviews-title">
       <div class="container">
         <div class="reviews-header reveal" data-reveal="clip-up">
           <div>
             <p class="section-context">Echoes Above the Fog</p>
             <h2 id="reviews-title">3D Commission Reviews.</h2>
-            <p class="reviews-note">
-              Sample preview layout showcasing typical 3D commission feedback. Replace with verified client quotes as they are archived.
-            </p>
+            <p class="reviews-note">Sample preview strip. Replace with archived client testimonials.</p>
           </div>
           <button type="button" class="pill-control" id="marquee-toggle" aria-pressed="false">
             Pause reviews
@@ -679,42 +486,42 @@
                 <span class="review-tag">3D Character, Sample Preview</span>
               </div>
               <p class="review-quote">
-                "Clean topology right out of Blender. The character silhouette matched our concept sheet on the first pass and dropped straight into our rigging pipeline without cleanup."
+                "Clean topology right out of Blender. The character silhouette matched our concept sheet on the first pass and dropped straight into our rigging pipeline without a single vertex fix or re-export, which saved our animation team almost a full sprint."
               </p>
-              <p class="review-author">Indie Game Studio Lead (Sample Client)</p>
+              <span class="review-author">Indie Game Studio Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-compact">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Environment Map, Sample Preview</span>
+                <span class="review-tag">3D Environment Map</span>
               </div>
               <p class="review-quote">
-                "Handika built an entire modular Gothic district map with consistent texel density and mood lighting. Performance stayed smooth even with complex architectural silhouettes."
+                "Modular Gothic district with sharp lighting and smooth framerate."
               </p>
-              <p class="review-author">Level Design Director (Sample Client)</p>
+              <span class="review-author">Level Design Director (Sample Client)</span>
             </article>
 
             <article class="review-card review-feature">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Static Props, Sample Preview</span>
+                <span class="review-tag">Static Props, 3ds Max</span>
               </div>
               <p class="review-quote">
-                "Fast turnaround on our hard-surface prop pack in 3ds Max. UV layouts were tight, naming conventions were organized, and every bevel caught the rim light cleanly."
+                "Fast turnaround on our hard-surface prop pack. Tight UVs, tidy naming, crisp bevels."
               </p>
-              <p class="review-author">3D Asset Producer (Sample Client)</p>
+              <span class="review-author">3D Asset Producer (Sample Client)</span>
             </article>
 
             <article class="review-card review-tall">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Character, Sample Preview</span>
+                <span class="review-tag">3D Character</span>
               </div>
               <p class="review-quote">
-                "Rare to find a freelance 3D artist who understands both visual drama and technical poly budgets. Revisions were communicated clearly at every blockout milestone."
+                "Understands both drama and poly budgets. Every blockout milestone arrived clear and on time."
               </p>
-              <p class="review-author">Creative Director (Sample Client)</p>
+              <span class="review-author">Creative Director (Sample Client)</span>
             </article>
           </div>
 
@@ -724,43 +531,43 @@
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
                 <span class="review-tag">3D Character, Sample Preview</span>
               </div>
-              <p class="review-quote">
-                "Clean topology right out of Blender. The character silhouette matched our concept sheet on the first pass and dropped straight into our rigging pipeline without cleanup."
-              </p>
-              <p class="review-author">Indie Game Studio Lead (Sample Client)</p>
+              <div class="review-quote">
+                "Clean topology right out of Blender. The character silhouette matched our concept sheet on the first pass and dropped straight into our rigging pipeline without a single vertex fix or re-export, which saved our animation team almost a full sprint."
+              </div>
+              <span class="review-author">Indie Game Studio Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-compact">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Environment Map, Sample Preview</span>
+                <span class="review-tag">3D Environment Map</span>
               </div>
-              <p class="review-quote">
-                "Handika built an entire modular Gothic district map with consistent texel density and mood lighting. Performance stayed smooth even with complex architectural silhouettes."
-              </p>
-              <p class="review-author">Level Design Director (Sample Client)</p>
+              <div class="review-quote">
+                "Modular Gothic district with sharp lighting and smooth framerate."
+              </div>
+              <span class="review-author">Level Design Director (Sample Client)</span>
             </article>
 
             <article class="review-card review-feature">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Static Props, Sample Preview</span>
+                <span class="review-tag">Static Props, 3ds Max</span>
               </div>
-              <p class="review-quote">
-                "Fast turnaround on our hard-surface prop pack in 3ds Max. UV layouts were tight, naming conventions were organized, and every bevel caught the rim light cleanly."
-              </p>
-              <p class="review-author">3D Asset Producer (Sample Client)</p>
+              <div class="review-quote">
+                "Fast turnaround on our hard-surface prop pack. Tight UVs, tidy naming, crisp bevels."
+              </div>
+              <span class="review-author">3D Asset Producer (Sample Client)</span>
             </article>
 
             <article class="review-card review-tall">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Character, Sample Preview</span>
+                <span class="review-tag">3D Character</span>
               </div>
-              <p class="review-quote">
-                "Rare to find a freelance 3D artist who understands both visual drama and technical poly budgets. Revisions were communicated clearly at every blockout milestone."
-              </p>
-              <p class="review-author">Creative Director (Sample Client)</p>
+              <div class="review-quote">
+                "Understands both drama and poly budgets. Every blockout milestone arrived clear and on time."
+              </div>
+              <span class="review-author">Creative Director (Sample Client)</span>
             </article>
           </div>
         </div>
@@ -770,45 +577,45 @@
             <article class="review-card review-compact">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Environment Map, Sample Preview</span>
+                <span class="review-tag">Environment Map</span>
               </div>
               <p class="review-quote">
-                "From greybox layout to final lighting pass, the map felt alive and readable for players. Delivery came ahead of schedule with clean FBX exports."
+                "Clean FBX exports ahead of schedule."
               </p>
-              <p class="review-author">Technical Artist (Sample Client)</p>
+              <span class="review-author">Technical Artist (Sample Client)</span>
             </article>
 
             <article class="review-card review-wide">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Static Objects, Sample Preview</span>
+                <span class="review-tag">Static Objects</span>
               </div>
               <p class="review-quote">
-                "Commissioned a set of stylized artifacts and mechanical props. The material shaders and fine edge wear elevated our whole promotional render."
+                "Commissioned stylized artifacts and mechanical props for a launch trailer. The subtle edge wear, brushed brass roughness maps, and grounded scale immediately pulled the whole promotional render together."
               </p>
-              <p class="review-author">Brand Visual Lead (Sample Client)</p>
+              <span class="review-author">Brand Visual Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-tall">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Blender and 3ds Max, Sample Preview</span>
+                <span class="review-tag">Blender and 3ds Max</span>
               </div>
               <p class="review-quote">
-                "Easy to work with across time zones. Handika broke down complex map landmarks into reusable modules that saved our team weeks of production time."
+                "Broke complex map landmarks into reusable kits that saved us weeks."
               </p>
-              <p class="review-author">Environment Art Lead (Sample Client)</p>
+              <span class="review-author">Environment Art Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-feature">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Character, Sample Preview</span>
+                <span class="review-tag">3D Character</span>
               </div>
               <p class="review-quote">
-                "Strong eye for proportion and cloth folds. Both high-poly sculpt and baked game-ready mesh arrived spotless."
+                "Spotless high-poly sculpt and baked game-ready mesh."
               </p>
-              <p class="review-author">Character Pipeline Lead (Sample Client)</p>
+              <span class="review-author">Character Pipeline Lead (Sample Client)</span>
             </article>
           </div>
 
@@ -816,183 +623,62 @@
             <article class="review-card review-compact">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Environment Map, Sample Preview</span>
+                <span class="review-tag">Environment Map</span>
               </div>
-              <p class="review-quote">
-                "From greybox layout to final lighting pass, the map felt alive and readable for players. Delivery came ahead of schedule with clean FBX exports."
-              </p>
-              <p class="review-author">Technical Artist (Sample Client)</p>
+              <div class="review-quote">
+                "Clean FBX exports ahead of schedule."
+              </div>
+              <span class="review-author">Technical Artist (Sample Client)</span>
             </article>
 
             <article class="review-card review-wide">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Static Objects, Sample Preview</span>
+                <span class="review-tag">Static Objects</span>
               </div>
-              <p class="review-quote">
-                "Commissioned a set of stylized artifacts and mechanical props. The material shaders and fine edge wear elevated our whole promotional render."
-              </p>
-              <p class="review-author">Brand Visual Lead (Sample Client)</p>
+              <div class="review-quote">
+                "Commissioned stylized artifacts and mechanical props for a launch trailer. The subtle edge wear, brushed brass roughness maps, and grounded scale immediately pulled the whole promotional render together."
+              </div>
+              <span class="review-author">Brand Visual Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-tall">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">Blender and 3ds Max, Sample Preview</span>
+                <span class="review-tag">Blender and 3ds Max</span>
               </div>
-              <p class="review-quote">
-                "Easy to work with across time zones. Handika broke down complex map landmarks into reusable modules that saved our team weeks of production time."
-              </p>
-              <p class="review-author">Environment Art Lead (Sample Client)</p>
+              <div class="review-quote">
+                "Broke complex map landmarks into reusable kits that saved us weeks."
+              </div>
+              <span class="review-author">Environment Art Lead (Sample Client)</span>
             </article>
 
             <article class="review-card review-feature">
               <div class="review-top">
                 <img class="review-emblem" src="assets/fool-logo.png" alt="" width="24" height="24">
-                <span class="review-tag">3D Character, Sample Preview</span>
+                <span class="review-tag">3D Character</span>
               </div>
-              <p class="review-quote">
-                "Strong eye for proportion and cloth folds. Both high-poly sculpt and baked game-ready mesh arrived spotless."
-              </p>
-              <p class="review-author">Character Pipeline Lead (Sample Client)</p>
+              <div class="review-quote">
+                "Spotless high-poly sculpt and baked game-ready mesh."
+              </div>
+              <span class="review-author">Character Pipeline Lead (Sample Client)</span>
             </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience (Open Timeline on Void, clean solid hairline, no gradient dividers) -->
-    <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+    <section class="section next-pages-section" id="pathways" aria-labelledby="pathways-title">
       <div class="container">
-        <div class="section-intro reveal" data-reveal="clip-up">
-          <p class="section-context">Chronicle</p>
-          <h2 id="experience-title">Experience.</h2>
-        </div>
-
-        <ol class="timeline" data-stagger>
-          <li class="timeline-row reveal" data-reveal="timeline-step">
-            <div class="timeline-period">2021 to Present</div>
-            <div class="timeline-detail">
-              <h3>Freelance 3D Designer</h3>
-              <p class="timeline-org">Independent Practice, Blender &amp; 3ds Max</p>
-              <p class="body-text">
-                Handling independent 3D modeling, character design, static object assets, and full environment maps from concept blocking through final renders.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-row reveal" data-reveal="timeline-step">
-            <div class="timeline-period">UNDIP Informatics</div>
-            <div class="timeline-detail">
-              <h3>Komisi Pemilihan Umum Informatika (KPU Informatika)</h3>
-              <p class="timeline-org">Department of Informatics, Universitas Diponegoro</p>
-              <p class="body-text">
-                Contributing to student election operations and governance within the Department of Informatics.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-row reveal" data-reveal="timeline-step">
-            <div class="timeline-period">UNDIP Informatics</div>
-            <div class="timeline-detail">
-              <h3>Himpunan Mahasiswa Informatika (HMIF)</h3>
-              <p class="timeline-org">Department of Informatics, Universitas Diponegoro</p>
-              <p class="body-text">
-                Active in the Informatics Student Association, collaborating with peers on departmental student initiatives.
-              </p>
-            </div>
-          </li>
-
-          <li class="timeline-row reveal" data-reveal="timeline-step">
-            <div class="timeline-period">Semester 3, Ongoing</div>
-            <div class="timeline-detail">
-              <h3>Undergraduate in Informatics (Informatika)</h3>
-              <p class="timeline-org">Universitas Diponegoro (UNDIP)</p>
-              <p class="body-text">
-                Building core computer science foundations in algorithms, programming, and web systems.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Contact (Borderless channels floating on void; shapes only on links/buttons) -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-grid">
-        <div class="contact-lead reveal" data-reveal="clip-up">
-          <p class="section-context">Direct Signal</p>
-          <h2 id="contact-title">Let's talk.</h2>
-          <p class="body-text">
-            Open for freelance 3D commissions, web collaborations, and student engineering projects. Reach out directly through any channel.
-          </p>
-          <div class="contact-primary-actions">
-            <a class="pill-primary" href="mailto:handikapdewa@gmail.com">Send an Email</a>
-            <a
-              class="pill-link"
-              href="https://wa.me/6282221744447"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Message on WhatsApp
-            </a>
+        <div class="next-pages-band reveal" data-reveal="up">
+          <div class="next-page-item">
+            <h2 id="pathways-title">Continue exploring.</h2>
+            <p class="body-text">Inspect shipped projects, test the live 3D shading viewport, review commission pricing, or reach out directly.</p>
           </div>
-        </div>
-
-        <div class="contact-channels reveal" data-reveal="zoom-blur" data-stagger>
-          <div class="channel-row reveal" data-reveal="up">
-            <div class="channel-info">
-              <span class="channel-label">Email</span>
-              <a class="channel-value" href="mailto:handikapdewa@gmail.com">handikapdewa@gmail.com</a>
-            </div>
-            <button type="button" class="pill-control copy-btn" data-copy="handikapdewa@gmail.com" data-label="Email">
-              Copy
-            </button>
+          <div class="next-page-actions">
+            <a class="pill-primary" href="work.html">Projects &amp; 3D Rates</a>
+            <a class="pill-link" href="contact.html">Experience &amp; Contact</a>
           </div>
-
-          <div class="channel-row">
-            <div class="channel-info">
-              <span class="channel-label">Phone / WhatsApp</span>
-              <a class="channel-value" href="tel:+6282221744447">0822-2174-4447</a>
-            </div>
-            <button type="button" class="pill-control copy-btn" data-copy="0822217444447" data-label="Phone number">
-              Copy
-            </button>
-          </div>
-
-          <div class="channel-row">
-            <div class="channel-info">
-              <span class="channel-label">GitHub</span>
-              <a class="channel-value" href="https://github.com/huanghans001" target="_blank" rel="noopener noreferrer">
-                github.com/huanghans001
-              </a>
-            </div>
-          </div>
-
-          <div class="channel-row">
-            <div class="channel-info">
-              <span class="channel-label">LinkedIn</span>
-              <a
-                class="channel-value"
-                href="https://www.linkedin.com/in/handika-putra-dewa-a84464372?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Handika Putra Dewa
-              </a>
-            </div>
-          </div>
-
-          <div class="channel-row">
-            <div class="channel-info">
-              <span class="channel-label">Instagram</span>
-              <a class="channel-value" href="https://www.instagram.com/hanptr.png/" target="_blank" rel="noopener noreferrer">
-                @hanptr.png
-              </a>
-            </div>
-          </div>
-
-          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -1002,10 +688,13 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="assets/fool-logo.png" alt="" width="24" height="24">
-        <p class="footer-copy">HANDIKA PUTRA DEWA, Informatics UNDIP</p>
+        <span class="footer-copy">HANDIKA PUTRA DEWA, Informatics UNDIP</span>
       </div>
-      <p class="footer-motif">Above the gray fog, every piece is visible.</p>
-      <a class="pill-link footer-top" href="#intro">Back to top</a>
+      <span class="footer-motif">Above the gray fog, every piece is visible.</span>
+      <div class="footer-links">
+        <a class="pill-link" href="work.html">Work &amp; Rates</a>
+        <a class="pill-link" href="contact.html">Contact</a>
+      </div>
     </div>
   </footer>
 
