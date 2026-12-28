@@ -1315,7 +1315,8 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 50);
-  camera.position.set(0, 0.55, 4.3);
+  camera.position.set(0, 0.72, 4.95);
+  camera.lookAt(0, -0.06, 0);
 
   const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
   keyLight.position.set(3, 4, 4);
@@ -1331,12 +1332,8 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
 
   scene.add(new THREE.AmbientLight(0x3a3d48, 0.9));
 
-  const artifact = new THREE.Group();
-  scene.add(artifact);
-
-  const coreGeo = new THREE.OctahedronGeometry(0.95, 1);
-  const ringGeo = new THREE.TorusGeometry(1.38, 0.045, 14, 64);
-  const innerRingGeo = new THREE.TorusGeometry(1.12, 0.025, 12, 48);
+  const stageRoot = new THREE.Group();
+  scene.add(stageRoot);
 
   const sefirahMat = new THREE.MeshStandardMaterial({
     color: 0x1a1b22,
@@ -1360,22 +1357,181 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     color: 0xd4a24c,
     metalness: 0.88,
     roughness: 0.22,
+    flatShading: true,
   });
+  const crimsonMat = new THREE.MeshStandardMaterial({
+    color: 0x8f2d3a,
+    metalness: 0.45,
+    roughness: 0.35,
+    emissive: 0x421018,
+    emissiveIntensity: 0.6,
+    flatShading: true,
+  });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0xd4a24c, transparent: true, opacity: 0.45 });
 
-  const coreMesh = new THREE.Mesh(coreGeo, sefirahMat);
-  const edgeOverlay = new THREE.LineSegments(
-    new THREE.EdgesGeometry(coreGeo),
-    new THREE.LineBasicMaterial({ color: 0xd4a24c, transparent: true, opacity: 0.45 })
-  );
-  coreMesh.add(edgeOverlay);
+  function makePart(geo, role = 'primary', withEdges = false) {
+    const mat = role === 'gold' ? goldMat : role === 'crimson' ? crimsonMat : sefirahMat;
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.userData.role = role;
+    if (withEdges) {
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat);
+      edges.userData.isEdge = true;
+      mesh.add(edges);
+    }
+    return mesh;
+  }
 
-  const outerRingMesh = new THREE.Mesh(ringGeo, goldMat);
-  const innerRingMesh = new THREE.Mesh(innerRingGeo, sefirahMat);
+  // Model 1: Sefirah Astrolabe Artifact
+  const artifactGroup = new THREE.Group();
+  const coreMesh = makePart(new THREE.OctahedronGeometry(0.92, 1), 'primary', true);
+  const outerRingMesh = makePart(new THREE.TorusGeometry(1.38, 0.045, 14, 64), 'gold');
+  const innerRingMesh = makePart(new THREE.TorusGeometry(1.12, 0.025, 12, 48), 'primary');
   outerRingMesh.rotation.x = Math.PI * 0.34;
   innerRingMesh.rotation.y = Math.PI * 0.4;
   innerRingMesh.rotation.x = -Math.PI * 0.24;
+  for (let i = 0; i < 4; i += 1) {
+    const pin = makePart(new THREE.OctahedronGeometry(0.11, 0), 'crimson');
+    const a = (i * Math.PI) / 2;
+    pin.position.set(Math.cos(a) * 1.38, Math.sin(a) * 1.38, 0);
+    outerRingMesh.add(pin);
+  }
+  artifactGroup.add(coreMesh, outerRingMesh, innerRingMesh);
 
-  artifact.add(coreMesh, outerRingMesh, innerRingMesh);
+  // Model 2: Stylized Victorian Seer Bust (Character Showcase)
+  const characterGroup = new THREE.Group();
+  const bustBase = makePart(new THREE.CylinderGeometry(0.56, 0.74, 0.22, 8), 'gold', true);
+  bustBase.position.y = -1.12;
+  const torso = makePart(new THREE.CylinderGeometry(0.44, 0.72, 0.76, 8), 'primary', true);
+  torso.position.y = -0.62;
+  const pauldronL = makePart(new THREE.BoxGeometry(0.34, 0.24, 0.48), 'primary', true);
+  pauldronL.position.set(-0.56, -0.34, 0);
+  pauldronL.rotation.z = 0.22;
+  const pauldronR = makePart(new THREE.BoxGeometry(0.34, 0.24, 0.48), 'primary', true);
+  pauldronR.position.set(0.56, -0.34, 0);
+  pauldronR.rotation.z = -0.22;
+  const lapelL = makePart(new THREE.BoxGeometry(0.16, 0.42, 0.28), 'gold');
+  lapelL.position.set(-0.24, -0.22, 0.24);
+  lapelL.rotation.set(0.18, 0.2, 0.25);
+  const lapelR = makePart(new THREE.BoxGeometry(0.16, 0.42, 0.28), 'gold');
+  lapelR.position.set(0.24, -0.22, 0.24);
+  lapelR.rotation.set(0.18, -0.2, -0.25);
+  const cravat = makePart(new THREE.OctahedronGeometry(0.13, 0), 'crimson', true);
+  cravat.position.set(0, -0.32, 0.44);
+  const neck = makePart(new THREE.CylinderGeometry(0.16, 0.2, 0.26, 8), 'primary');
+  neck.position.set(0, -0.14, 0.02);
+  const head = makePart(new THREE.IcosahedronGeometry(0.38, 1), 'gold', true);
+  head.scale.set(0.84, 1.06, 0.92);
+  head.position.set(0, 0.24, 0.04);
+  const eyeL = makePart(new THREE.OctahedronGeometry(0.055, 0), 'crimson');
+  eyeL.position.set(-0.12, 0.28, 0.34);
+  const eyeR = makePart(new THREE.OctahedronGeometry(0.055, 0), 'crimson');
+  eyeR.position.set(0.12, 0.28, 0.34);
+  const monocle = makePart(new THREE.TorusGeometry(0.105, 0.018, 8, 24), 'crimson');
+  monocle.position.set(0.13, 0.28, 0.39);
+  const hatBrim = makePart(new THREE.CylinderGeometry(0.62, 0.65, 0.06, 12), 'primary', true);
+  hatBrim.position.set(0, 0.58, 0.02);
+  hatBrim.rotation.z = -0.06;
+  const hatRibbon = makePart(new THREE.CylinderGeometry(0.37, 0.38, 0.14, 12), 'crimson');
+  hatRibbon.position.set(0, 0.68, 0.02);
+  hatRibbon.rotation.z = -0.06;
+  const hatCrown = makePart(new THREE.CylinderGeometry(0.42, 0.35, 0.56, 12), 'primary', true);
+  hatCrown.position.set(-0.02, 0.94, 0.02);
+  hatCrown.rotation.z = -0.06;
+  const halo = makePart(new THREE.TorusGeometry(0.86, 0.032, 10, 48), 'gold');
+  halo.position.set(0, 0.34, -0.44);
+  characterGroup.add(
+    bustBase,
+    torso,
+    pauldronL,
+    pauldronR,
+    lapelL,
+    lapelR,
+    cravat,
+    neck,
+    head,
+    eyeL,
+    eyeR,
+    monocle,
+    hatBrim,
+    hatRibbon,
+    hatCrown,
+    halo
+  );
+
+  // Model 3: Victorian Brass Lantern (Hard-Surface Prop Showcase)
+  const propGroup = new THREE.Group();
+  const lanternFoot = makePart(new THREE.CylinderGeometry(0.62, 0.82, 0.22, 8), 'gold', true);
+  lanternFoot.position.y = -1.16;
+  const lanternPlinth = makePart(new THREE.CylinderGeometry(0.56, 0.62, 0.22, 8), 'primary', true);
+  lanternPlinth.position.y = -0.94;
+  const lanternCore = makePart(new THREE.OctahedronGeometry(0.42, 0), 'crimson', true);
+  lanternCore.scale.set(0.85, 1.35, 0.85);
+  lanternCore.position.y = -0.15;
+  const cageRingBot = makePart(new THREE.TorusGeometry(0.54, 0.035, 8, 8), 'gold');
+  cageRingBot.rotation.x = Math.PI / 2;
+  cageRingBot.position.y = -0.82;
+  const cageRingTop = makePart(new THREE.TorusGeometry(0.54, 0.035, 8, 8), 'gold');
+  cageRingTop.rotation.x = Math.PI / 2;
+  cageRingTop.position.y = 0.52;
+  propGroup.add(lanternFoot, lanternPlinth, lanternCore, cageRingBot, cageRingTop);
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    const strut = makePart(new THREE.CylinderGeometry(0.035, 0.035, 1.36, 6), 'gold');
+    strut.position.set(Math.cos(a) * 0.54, -0.15, Math.sin(a) * 0.54);
+    propGroup.add(strut);
+  }
+  const lanternRoof = makePart(new THREE.ConeGeometry(0.74, 0.52, 8), 'primary', true);
+  lanternRoof.position.y = 0.78;
+  const lanternCap = makePart(new THREE.CylinderGeometry(0.16, 0.28, 0.22, 8), 'gold');
+  lanternCap.position.y = 1.08;
+  const lanternHandle = makePart(new THREE.TorusGeometry(0.22, 0.03, 10, 28), 'gold');
+  lanternHandle.position.y = 1.34;
+  propGroup.add(lanternRoof, lanternCap, lanternHandle);
+
+  // Model 4: Sefirah Temple Courtyard Diorama (3D Map / Environment Showcase)
+  const mapGroup = new THREE.Group();
+  const baseTier1 = makePart(new THREE.BoxGeometry(2.55, 0.22, 2.55), 'primary', true);
+  baseTier1.position.y = -1.2;
+  const baseTier2 = makePart(new THREE.BoxGeometry(1.95, 0.18, 1.95), 'primary', true);
+  baseTier2.position.y = -1.0;
+  const dais = makePart(new THREE.CylinderGeometry(0.55, 0.68, 0.22, 8), 'gold', true);
+  dais.position.y = -0.8;
+  const portalL = makePart(new THREE.BoxGeometry(0.22, 1.45, 0.26), 'primary', true);
+  portalL.position.set(-0.56, -0.18, -0.45);
+  const portalR = makePart(new THREE.BoxGeometry(0.22, 1.45, 0.26), 'primary', true);
+  portalR.position.set(0.56, -0.18, -0.45);
+  const portalTop = makePart(new THREE.BoxGeometry(1.48, 0.22, 0.32), 'gold', true);
+  portalTop.position.set(0, 0.62, -0.45);
+  const altarOrb = makePart(new THREE.OctahedronGeometry(0.26, 0), 'crimson', true);
+  altarOrb.position.set(0, -0.12, 0.08);
+  mapGroup.add(baseTier1, baseTier2, dais, portalL, portalR, portalTop, altarOrb);
+  const pillarOffsets = [
+    [-0.95, -0.95],
+    [0.95, -0.95],
+    [-0.95, 0.95],
+    [0.95, 0.95],
+  ];
+  for (const [px, pz] of pillarOffsets) {
+    const col = makePart(new THREE.CylinderGeometry(0.11, 0.14, 1.25, 8), 'primary', true);
+    col.position.set(px, -0.46, pz);
+    const cap = makePart(new THREE.BoxGeometry(0.32, 0.12, 0.32), 'gold');
+    cap.position.set(px, 0.2, pz);
+    mapGroup.add(col, cap);
+  }
+  mapGroup.scale.setScalar(0.86);
+  mapGroup.position.y = 0.08;
+
+  const models = {
+    artifact: artifactGroup,
+    character: characterGroup,
+    prop: propGroup,
+    map: mapGroup,
+  };
+
+  Object.entries(models).forEach(([key, grp]) => {
+    grp.visible = key === 'artifact';
+    stageRoot.add(grp);
+  });
 
   const grid = new THREE.GridHelper(6, 12, 0xd4a24c, 0x23242e);
   grid.position.y = -1.35;
@@ -1383,6 +1539,8 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
 
   const state = {
     mode: 'sefirah',
+    model: 'artifact',
+    scalePop: 1,
     paused: Boolean(reducedMotion),
     inView: true,
     dragging: false,
@@ -1413,24 +1571,39 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     viewObserver.observe(canvas);
   }
 
+  function applyModeToAll(mode) {
+    Object.values(models).forEach((grp) => {
+      grp.traverse((child) => {
+        if (child.userData && child.userData.isEdge) {
+          child.visible = mode === 'sefirah';
+          return;
+        }
+        if (!child.isMesh) return;
+        if (mode === 'wireframe') {
+          child.material = wireMat;
+        } else if (mode === 'solid') {
+          child.material = solidMat;
+        } else {
+          const role = child.userData.role;
+          child.material = role === 'gold' ? goldMat : role === 'crimson' ? crimsonMat : sefirahMat;
+        }
+      });
+    });
+  }
+
   function setMode(mode) {
     state.mode = mode;
-    if (mode === 'wireframe') {
-      coreMesh.material = wireMat;
-      outerRingMesh.material = wireMat;
-      innerRingMesh.material = wireMat;
-      edgeOverlay.visible = false;
-    } else if (mode === 'solid') {
-      coreMesh.material = solidMat;
-      outerRingMesh.material = solidMat;
-      innerRingMesh.material = solidMat;
-      edgeOverlay.visible = false;
-    } else {
-      coreMesh.material = sefirahMat;
-      outerRingMesh.material = goldMat;
-      innerRingMesh.material = sefirahMat;
-      edgeOverlay.visible = true;
-    }
+    applyModeToAll(mode);
+  }
+
+  function setModel(name) {
+    if (!models[name]) return;
+    state.model = name;
+    Object.entries(models).forEach(([key, grp]) => {
+      grp.visible = key === name;
+    });
+    state.scalePop = 0.8;
+    state.rotY = name === 'character' ? -0.32 : name === 'map' ? 0.52 : state.rotY + 0.5;
   }
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -1457,11 +1630,17 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     state.lastNow = now;
     if (state.inView) {
       if (!state.paused && !state.dragging) {
-        state.rotY += dt * 0.45;
+        state.rotY += dt * 0.42;
         outerRingMesh.rotation.z += dt * 0.35;
         innerRingMesh.rotation.z -= dt * 0.28;
+        halo.rotation.z += dt * 0.22;
+        lanternCore.rotation.y += dt * 0.75;
+        altarOrb.rotation.y += dt * 0.9;
+        altarOrb.position.y = -0.12 + Math.sin(now * 0.0024) * 0.06;
       }
-      artifact.rotation.y = state.rotY;
+      state.scalePop += (1 - state.scalePop) * Math.min(1, dt * 8.5);
+      stageRoot.scale.setScalar(state.scalePop);
+      stageRoot.rotation.y = state.rotY;
       renderer.render(scene, camera);
     }
     state.rafId = requestAnimationFrame(animate);
@@ -1471,6 +1650,7 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
 
   return {
     setMode,
+    setModel,
     setPaused(paused) {
       state.paused = Boolean(paused);
     },

@@ -242,8 +242,8 @@ function setTarotMenuOpen(open) {
           },
         ],
         {
-          duration: 740,
-          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          duration: 1080,
+          easing: 'cubic-bezier(0.18, 0.92, 0.28, 1)',
           fill: 'forwards',
         }
       );
@@ -277,14 +277,14 @@ function setTarotMenuOpen(open) {
           },
         ],
         {
-          duration: 400,
+          duration: 540,
           easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
           fill: 'forwards',
         }
       );
     }
 
-    const hideDelay = prefersReducedMotion ? 0 : 410;
+    const hideDelay = prefersReducedMotion ? 0 : 550;
     closeTimer = window.setTimeout(() => {
       if (!menuOpen) {
         tarotOverlay.classList.remove('is-closing');
@@ -427,6 +427,19 @@ vpButtons.forEach((btn) => {
     const mode = btn.dataset.vpMode;
     if (studioViewport) studioViewport.setMode(mode);
     vpButtons.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+  });
+});
+
+const vpModelButtons = Array.from(document.querySelectorAll('.vp-model-btn'));
+vpModelButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const model = btn.dataset.vpModel;
+    if (studioViewport && studioViewport.setModel) studioViewport.setModel(model);
+    vpModelButtons.forEach((b) => {
       const active = b === btn;
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));

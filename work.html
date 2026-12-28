@@ -209,10 +209,18 @@
                 height="325"
                 aria-label="Interactive 3D studio mesh preview with Sefirah, Wireframe, and Solid shading modes. Drag to spin."
               ></canvas>
-              <div class="viewport-toolbar" role="group" aria-label="3D viewport shading mode">
-                <button type="button" class="vp-btn is-active" data-vp-mode="sefirah" aria-pressed="true">Sefirah</button>
-                <button type="button" class="vp-btn" data-vp-mode="wireframe" aria-pressed="false">Wireframe</button>
-                <button type="button" class="vp-btn" data-vp-mode="solid" aria-pressed="false">Solid</button>
+              <div class="viewport-controls">
+                <div class="viewport-toolbar" role="group" aria-label="Select 3D studio model">
+                  <button type="button" class="vp-model-btn is-active" data-vp-model="artifact" aria-pressed="true">Artifact</button>
+                  <button type="button" class="vp-model-btn" data-vp-model="character" aria-pressed="false">Character</button>
+                  <button type="button" class="vp-model-btn" data-vp-model="prop" aria-pressed="false">Lantern Prop</button>
+                  <button type="button" class="vp-model-btn" data-vp-model="map" aria-pressed="false">Temple Map</button>
+                </div>
+                <div class="viewport-toolbar" role="group" aria-label="3D viewport shading mode">
+                  <button type="button" class="vp-btn is-active" data-vp-mode="sefirah" aria-pressed="true">Sefirah</button>
+                  <button type="button" class="vp-btn" data-vp-mode="wireframe" aria-pressed="false">Wireframe</button>
+                  <button type="button" class="vp-btn" data-vp-mode="solid" aria-pressed="false">Solid</button>
+                </div>
               </div>
             </div>
 
