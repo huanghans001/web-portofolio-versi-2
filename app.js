@@ -391,13 +391,13 @@ function updateOrbitReadout(id) {
   });
 
   if (!id || !skillById.has(id)) {
-    readoutTag.textContent = 'SEFIRAH CENTER · FOOL EMBLEM';
+    readoutTag.textContent = 'Sefirah Center / Fool Emblem';
     readoutDetail.textContent = 'Drag the emblem to rotate in 3D, or pick a planet below.';
     return;
   }
 
   const skill = skillById.get(id);
-  readoutTag.textContent = `${skill.name.toUpperCase()} · ${skill.tier.toUpperCase()}`;
+  readoutTag.textContent = `${skill.name} (${skill.tier})`;
   readoutDetail.textContent = skill.detail;
 }
 
@@ -588,23 +588,88 @@ if (skillsMarquee && skillsMarqueeToggle) {
 }
 
 // ============================================================================
-// Moving 3D Reviews Marquee Pause/Resume Control (R-39)
+// Moving 3D Reviews Marquee (RAF-driven, smooth hover slow-down, Pause/Resume)
 // ============================================================================
 const reviewsMarquee = document.getElementById('reviews-marquee');
 const reviewsMarqueeToggle = document.getElementById('marquee-toggle');
 
 if (reviewsMarquee && reviewsMarqueeToggle) {
   let reviewsPaused = Boolean(prefersReducedMotion);
+  let hoveringReviews = false;
+  let reviewSpeedFactor = reviewsPaused ? 0 : 1;
+
+  const reviewRowEls = Array.from(reviewsMarquee.querySelectorAll('.marquee-row'));
+  const reviewRows = reviewRowEls.map((el, idx) => {
+    const track = el.querySelector('.marquee-track');
+    return {
+      el,
+      track,
+      dir: idx === 1 ? 1 : -1,
+      baseSpeed: idx === 0 ? 34 : 30,
+      offset: 0,
+      trackWidth: track ? track.getBoundingClientRect().width : 1200,
+    };
+  });
+
+  const measureReviewTracks = () => {
+    reviewRows.forEach((r, idx) => {
+      if (r.track) {
+        const w = r.track.getBoundingClientRect().width;
+        if (w > 0) {
+          r.trackWidth = w;
+          if (r.offset === 0 && idx === 1) {
+            r.offset = -w * 0.5;
+          }
+        }
+      }
+    });
+  };
+
+  window.addEventListener('resize', measureReviewTracks);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureReviewTracks);
+  }
+  measureReviewTracks();
+
   const syncReviewsMarquee = () => {
     reviewsMarquee.classList.toggle('is-paused', reviewsPaused);
     reviewsMarqueeToggle.setAttribute('aria-pressed', String(reviewsPaused));
     reviewsMarqueeToggle.textContent = reviewsPaused ? 'Resume reviews' : 'Pause reviews';
   };
   syncReviewsMarquee();
+
   reviewsMarqueeToggle.addEventListener('click', () => {
     reviewsPaused = !reviewsPaused;
     syncReviewsMarquee();
   });
+
+  reviewsMarquee.addEventListener('pointerenter', () => {
+    hoveringReviews = true;
+  });
+  reviewsMarquee.addEventListener('pointerleave', () => {
+    hoveringReviews = false;
+  });
+
+  let lastReviewFrame = performance.now();
+  function animateReviewsMarquee(now) {
+    const dt = Math.min((now - lastReviewFrame) / 1000, 0.05);
+    lastReviewFrame = now;
+
+    const targetFactor = reviewsPaused ? 0 : hoveringReviews ? 0.12 : 1.0;
+    reviewSpeedFactor += (targetFactor - reviewSpeedFactor) * (1 - Math.exp(-dt * 6));
+
+    for (const r of reviewRows) {
+      const span = Math.max(1, r.trackWidth);
+      r.offset += r.baseSpeed * reviewSpeedFactor * r.dir * dt;
+      if (r.offset <= -span) r.offset += span;
+      if (r.offset > 0) r.offset -= span;
+      r.el.style.transform = `translate3d(${r.offset.toFixed(2)}px, 0, 0)`;
+    }
+
+    requestAnimationFrame(animateReviewsMarquee);
+  }
+
+  requestAnimationFrame(animateReviewsMarquee);
 }
 
 // ============================================================================

@@ -5,29 +5,29 @@ export const ORBIT_SKILLS = [
   {
     id: 'blender',
     name: 'Blender',
-    tier: 'Core · Since 2021',
+    tier: 'Core, Since 2021',
     detail: 'Primary 3D suite for modeling, look development, lighting, and visual scenes.',
     radius: 2.34,
     tiltX: 0.36,
     tiltZ: -0.2,
     speed: 0.34,
     phase: 0.45,
-    color: 0xffb829,
-    hex: '#ffb829',
+    color: 0xd4a24c,
+    hex: '#d4a24c',
     core: true,
   },
   {
     id: '3dsmax',
     name: '3ds Max',
-    tier: 'Core · Since 2021',
+    tier: 'Core, Since 2021',
     detail: 'Structured 3D modeling, architectural geometry, and freelance asset workflows.',
     radius: 2.56,
     tiltX: -0.32,
     tiltZ: 0.26,
     speed: -0.28,
     phase: 3.55,
-    color: 0xa98bff,
-    hex: '#a98bff',
+    color: 0xe6d3a3,
+    hex: '#e6d3a3',
     core: true,
   },
   {
@@ -54,8 +54,8 @@ export const ORBIT_SKILLS = [
     tiltZ: -0.24,
     speed: 0.18,
     phase: 2.55,
-    color: 0xa98bff,
-    hex: '#a98bff',
+    color: 0xc9cdd6,
+    hex: '#c9cdd6',
     core: false,
   },
   {
@@ -68,8 +68,8 @@ export const ORBIT_SKILLS = [
     tiltZ: -0.4,
     speed: -0.17,
     phase: 4.35,
-    color: 0xffb829,
-    hex: '#ffb829',
+    color: 0xd4a24c,
+    hex: '#d4a24c',
     core: false,
   },
   {
@@ -82,8 +82,8 @@ export const ORBIT_SKILLS = [
     tiltZ: 0.44,
     speed: 0.2,
     phase: 5.3,
-    color: 0xe0566a,
-    hex: '#e0566a',
+    color: 0xc94f5d,
+    hex: '#c94f5d',
     core: false,
   },
   {
@@ -112,8 +112,8 @@ function drawSkillBadgeTexture(skill) {
   const cy = size / 2;
 
   const aura = ctx.createRadialGradient(cx, cy, 42, cx, cy, 114);
-  aura.addColorStop(0, skill.core ? 'rgba(255, 184, 41, 0.32)' : 'rgba(128, 82, 255, 0.22)');
-  aura.addColorStop(0.65, 'rgba(128, 82, 255, 0.07)');
+  aura.addColorStop(0, skill.core ? 'rgba(212, 162, 76, 0.30)' : 'rgba(201, 205, 214, 0.20)');
+  aura.addColorStop(0.65, 'rgba(201, 205, 214, 0.06)');
   aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = aura;
   ctx.fillRect(0, 0, size, size);
@@ -156,7 +156,7 @@ function drawSkillBadgeTexture(skill) {
     ctx.lineTo(-26, 26);
     ctx.stroke();
   } else if (skill.id === '3dsmax') {
-    ctx.strokeStyle = '#a98bff';
+    ctx.strokeStyle = '#e6d3a3';
     ctx.lineWidth = 6.5;
     ctx.beginPath();
     ctx.moveTo(-22, -26);
@@ -192,7 +192,7 @@ function drawSkillBadgeTexture(skill) {
     ctx.arc(12, 14, 3.2, 0, Math.PI * 2);
     ctx.fill();
   } else if (skill.id === 'cpp') {
-    ctx.strokeStyle = '#a98bff';
+    ctx.strokeStyle = '#c9cdd6';
     ctx.lineWidth = 5.5;
     ctx.beginPath();
     for (let i = 0; i < 6; i += 1) {
@@ -205,7 +205,7 @@ function drawSkillBadgeTexture(skill) {
     ctx.closePath();
     ctx.stroke();
     ctx.fillStyle = '#ffffff';
-    ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '600 24px "Archivo", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('C++', 0, 2);
@@ -260,14 +260,14 @@ function drawSkillBadgeTexture(skill) {
     ctx.arc(0, -13, 5, 0, Math.PI * 2);
     ctx.arc(0, 15, 5, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#a98bff';
+    ctx.fillStyle = '#c94f5d';
     ctx.beginPath();
     ctx.arc(13, 2, 5, 0, Math.PI * 2);
     ctx.fill();
   }
   ctx.restore();
 
-  ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+  ctx.font = '600 22px "Archivo", sans-serif';
   ctx.textAlign = 'center';
   ctx.fillStyle = '#ffffff';
   ctx.fillText(skill.name, cx, cy + 94);
@@ -286,8 +286,8 @@ function createStarSpriteTexture() {
   const ctx = c.getContext('2d');
   const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, 'rgba(255, 255, 255, 1)');
-  g.addColorStop(0.28, 'rgba(220, 210, 255, 0.85)');
-  g.addColorStop(0.6, 'rgba(128, 82, 255, 0.22)');
+  g.addColorStop(0.28, 'rgba(235, 224, 198, 0.85)');
+  g.addColorStop(0.6, 'rgba(212, 162, 76, 0.22)');
   g.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, size, size);
@@ -660,7 +660,7 @@ function createSefirahSealGroup() {
   const ringGeo = new THREE.BufferGeometry();
   ringGeo.setAttribute('position', new THREE.Float32BufferAttribute(ringPts, 3));
   const ringMat = new THREE.LineBasicMaterial({
-    color: 0x8052ff,
+    color: 0xd4a24c,
     transparent: true,
     opacity: 0.3,
   });
@@ -695,9 +695,9 @@ function createSefirahSealGroup() {
     new THREE.Float32BufferAttribute([0, -2.45, -0.22, 0, 2.45, -0.22], 3)
   );
   const flareMat = new THREE.LineBasicMaterial({
-    color: 0xb69cff,
+    color: 0xc9cdd6,
     transparent: true,
-    opacity: 0.26,
+    opacity: 0.24,
   });
   const flare = new THREE.Line(flareGeo, flareMat);
   group.add(flare);
@@ -718,7 +718,7 @@ function buildOrbitTrack(skill) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
   const mat = new THREE.LineBasicMaterial({
-    color: skill.core ? 0xa98bff : 0x7c8098,
+    color: skill.core ? 0xd4a24c : 0x7c8098,
     transparent: true,
     opacity: skill.core ? 0.26 : 0.14,
   });
@@ -1269,7 +1269,7 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
       const depthBoost = tempVec.z < 0 ? 0.64 : 1.0;
       sprite.material.opacity = (active ? 1.0 : depthBoost) * planetOpacity;
       track.material.opacity = (active ? 0.68 : skill.core ? 0.26 : 0.12) * planetOpacity;
-      track.material.color.setHex(active ? 0xffb829 : skill.core ? 0xa98bff : 0x7c8098);
+      track.material.color.setHex(active ? 0xe5b763 : skill.core ? 0xd4a24c : 0x7c8098);
     }
 
     renderer.render(scene, camera);
@@ -1321,15 +1321,15 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
   keyLight.position.set(3, 4, 4);
   scene.add(keyLight);
 
-  const rimViolet = new THREE.PointLight(0x8052ff, 8.0, 12);
-  rimViolet.position.set(-3, 1.5, -2);
-  scene.add(rimViolet);
+  const rimMist = new THREE.PointLight(0xc9cdd6, 6.5, 12);
+  rimMist.position.set(-3, 1.5, -2);
+  scene.add(rimMist);
 
-  const rimGold = new THREE.PointLight(0xffb829, 5.5, 12);
+  const rimGold = new THREE.PointLight(0xd4a24c, 6.0, 12);
   rimGold.position.set(2.5, -1.5, 2.5);
   scene.add(rimGold);
 
-  scene.add(new THREE.AmbientLight(0x3a3d52, 0.9));
+  scene.add(new THREE.AmbientLight(0x3a3d48, 0.9));
 
   const artifact = new THREE.Group();
   scene.add(artifact);
@@ -1339,11 +1339,11 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
   const innerRingGeo = new THREE.TorusGeometry(1.12, 0.025, 12, 48);
 
   const sefirahMat = new THREE.MeshStandardMaterial({
-    color: 0x171525,
+    color: 0x1a1b22,
     metalness: 0.82,
-    roughness: 0.22,
-    emissive: 0x261459,
-    emissiveIntensity: 0.55,
+    roughness: 0.24,
+    emissive: 0x2b1d0c,
+    emissiveIntensity: 0.45,
     flatShading: true,
   });
   const solidMat = new THREE.MeshStandardMaterial({
@@ -1353,11 +1353,11 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     flatShading: true,
   });
   const wireMat = new THREE.MeshBasicMaterial({
-    color: 0xffb829,
+    color: 0xd4a24c,
     wireframe: true,
   });
   const goldMat = new THREE.MeshStandardMaterial({
-    color: 0xffb829,
+    color: 0xd4a24c,
     metalness: 0.88,
     roughness: 0.22,
   });
@@ -1365,7 +1365,7 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
   const coreMesh = new THREE.Mesh(coreGeo, sefirahMat);
   const edgeOverlay = new THREE.LineSegments(
     new THREE.EdgesGeometry(coreGeo),
-    new THREE.LineBasicMaterial({ color: 0xa98bff, transparent: true, opacity: 0.45 })
+    new THREE.LineBasicMaterial({ color: 0xd4a24c, transparent: true, opacity: 0.45 })
   );
   coreMesh.add(edgeOverlay);
 
@@ -1377,7 +1377,7 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
 
   artifact.add(coreMesh, outerRingMesh, innerRingMesh);
 
-  const grid = new THREE.GridHelper(6, 12, 0x8052ff, 0x232433);
+  const grid = new THREE.GridHelper(6, 12, 0xd4a24c, 0x23242e);
   grid.position.y = -1.35;
   scene.add(grid);
 
