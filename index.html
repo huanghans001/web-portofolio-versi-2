@@ -8,8 +8,10 @@
   <meta name="description" content="Interactive 3D portfolio of Handika Putra Dewa: freelance 3D designer (Blender, 3ds Max since 2021) and Informatics undergraduate at Universitas Diponegoro.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/sefirah-castle-bg.webp" fetchpriority="high">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&family=Libre+Baskerville:ital,wght@0,400;1,400&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.min.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,10 +41,11 @@
     <img
       class="sefirah-bg-img"
       id="sefirah-bg-img"
-      src="assets/sefirah-castle-bg.jpg?v=2"
+      src="assets/sefirah-castle-bg.webp"
       alt=""
-      width="2560"
-      height="1440"
+      width="1920"
+      height="1080"
+      decoding="async"
       fetchpriority="high"
     >
     <div class="sefirah-bg-scrim" id="sefirah-bg-scrim"></div>
@@ -107,10 +110,12 @@
               <span class="tarot-face tarot-front">
                 <img
                   class="tarot-art-img"
-                  src="assets/fool-tarot-card.jpg"
+                  src="assets/fool-tarot-card.webp"
                   alt="The Fool Tarot Card artwork"
                   width="576"
                   height="1024"
+                  loading="lazy"
+                  decoding="async"
                 >
               </span>
 
@@ -297,11 +302,12 @@
         <figure class="portrait-column reveal" data-reveal="portal">
           <div class="portrait-wrap">
             <img
-              src="assets/handika-portrait.jpg?v=4"
-              alt="Portrait of Handika Putra Dewa wearing glasses and a white collared shirt in front of the Fool Pathway emblem"
-              width="832"
-              height="1248"
-              fetchpriority="high"
+              src="assets/handika-portrait.webp"
+              alt="Studio portrait of Handika Putra Dewa wearing glasses and a dark jacket"
+              width="549"
+              height="823"
+              loading="lazy"
+              decoding="async"
             >
           </div>
           <figcaption class="portrait-caption">
@@ -698,6 +704,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.min.js"></script>
 </body>
 </html>

@@ -725,12 +725,28 @@ function buildOrbitTrack(skill) {
   return { line: new THREE.Line(geo, mat), material: mat, euler };
 }
 
+function isSoftwareWebGL(renderer) {
+  try {
+    const gl = renderer.getContext();
+    const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info');
+    if (dbg) {
+      const info = String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+      if (/swiftshader|llvmpipe|software|basic render|mesa offscreen/i.test(info)) {
+        return true;
+      }
+    }
+  } catch {
+    // Ignore extension lookup errors.
+  }
+  return false;
+}
+
 export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelectSkill, reducedMotion }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: false,
       alpha: true,
       powerPreference: 'high-performance',
     });
@@ -738,11 +754,13 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     return null;
   }
 
+  let lowPowerMode = isSoftwareWebGL(renderer);
+
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
   camera.position.set(0, 0, 9.6);
 
-  const getDpr = () => Math.min(window.devicePixelRatio || 1, 1.5);
+  const getDpr = () => (lowPowerMode ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setPixelRatio(getDpr());
   renderer.setSize(window.innerWidth, window.innerHeight);
 
@@ -750,50 +768,55 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
   scene.add(root);
 
   // Volumetric 3D Fool Pathway Emblem with jewel-like crisp GLSL particles.
-  const count = FOOL_VOLUME.length / 4;
+  const totalRaw = FOOL_VOLUME.length / 4;
+  const stride = lowPowerMode ? 2 : 1;
+  const count = Math.ceil(totalRaw / stride);
   const positions = new Float32Array(count * 3);
   const colors = new Float32Array(count * 3);
   const sizes = new Float32Array(count);
   const phases = new Float32Array(count);
 
-  const cWhite = new THREE.Color('#f4f2ff');
-  const cIris = new THREE.Color('#956eff');
-  const cDeepIris = new THREE.Color('#6f42ff');
-  const cSaffron = new THREE.Color('#ffb829');
-  const cSilver = new THREE.Color('#c8cde4');
+  const cWhite = new THREE.Color('#f4f1ea');
+  const cGold = new THREE.Color('#d4a24c');
+  const cWarmGold = new THREE.Color('#e6b963');
+  const cEmblemCrimson = new THREE.Color('#c94f5d');
+  const cSilver = new THREE.Color('#c9cdd6');
+  const sizeBoost = lowPowerMode ? 1.24 : 1.0;
 
-  for (let i = 0; i < count; i += 1) {
+  let outIdx = 0;
+  for (let i = 0; i < totalRaw; i += stride) {
     const x = FOOL_VOLUME[i * 4] * 1.78;
     const y = FOOL_VOLUME[i * 4 + 1] * 1.78;
     const z = FOOL_VOLUME[i * 4 + 2] * 2.15;
     const layer = FOOL_VOLUME[i * 4 + 3];
 
-    positions[i * 3] = x;
-    positions[i * 3 + 1] = y;
-    positions[i * 3 + 2] = z;
+    positions[outIdx * 3] = x;
+    positions[outIdx * 3 + 1] = y;
+    positions[outIdx * 3 + 2] = z;
 
     const hash = Math.sin(i * 12.9898) * 43758.5453;
     const frac = hash - Math.floor(hash);
 
     let col = cWhite;
     if (layer === 2) {
-      col = frac > 0.84 ? cSaffron : cWhite;
-      sizes[i] = 5.4 + frac * 2.2;
+      col = frac > 0.78 ? cWarmGold : cWhite;
+      sizes[outIdx] = (5.4 + frac * 2.2) * sizeBoost;
     } else if (layer === 1) {
-      if (frac < 0.52) col = cIris;
-      else if (frac < 0.78) col = cDeepIris;
-      else if (frac < 0.9) col = cSilver;
-      else col = cSaffron;
-      sizes[i] = 4.4 + frac * 2.2;
+      if (frac < 0.48) col = cGold;
+      else if (frac < 0.82) col = cSilver;
+      else if (frac < 0.93) col = cWarmGold;
+      else col = cEmblemCrimson;
+      sizes[outIdx] = (4.4 + frac * 2.2) * sizeBoost;
     } else {
-      col = frac > 0.5 ? cWhite : cSaffron;
-      sizes[i] = 6.2 + frac * 2.6;
+      col = frac > 0.45 ? cWhite : cWarmGold;
+      sizes[outIdx] = (6.2 + frac * 2.6) * sizeBoost;
     }
 
-    colors[i * 3] = col.r;
-    colors[i * 3 + 1] = col.g;
-    colors[i * 3 + 2] = col.b;
-    phases[i] = frac * Math.PI * 2;
+    colors[outIdx * 3] = col.r;
+    colors[outIdx * 3 + 1] = col.g;
+    colors[outIdx * 3 + 2] = col.b;
+    phases[outIdx] = frac * Math.PI * 2;
+    outIdx += 1;
   }
 
   const emblemGeo = new THREE.BufferGeometry();
@@ -913,13 +936,15 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
   const bgStars = new THREE.Points(bgGeo, bgMat);
   scene.add(bgStars);
 
-  // Soft Gray Fog plumes + 10 small Pathway star-constellations that shift on scroll
-  const nebula = createGrayFogAndConstellations();
+  // Soft Gray Fog plumes + 10 small Pathway star-constellations (skip offscreen canvas synthesis on software WebGL)
+  const nebula = lowPowerMode
+    ? { group: new THREE.Group(), fogSprites: [], sigils: [] }
+    : createGrayFogAndConstellations();
   scene.add(nebula.group);
 
-  // Real-time GLSL rolling volumetric Gray Fog smoke layer
-  const volFog = createVolumetricFogLayer();
-  scene.add(volFog.mesh);
+  // Real-time GLSL rolling volumetric Gray Fog smoke layer (GPU only)
+  const volFog = lowPowerMode ? null : createVolumetricFogLayer();
+  if (volFog) scene.add(volFog.mesh);
 
   // 7 True 3D Orbiting Skill Planets
   const orreryGroup = new THREE.Group();
@@ -1045,10 +1070,12 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     emblemUniforms.uPixelRatio.value = dpr;
 
     // Fit volumetric fog plane cleanly to the full camera frustum at z = -2.2
-    const fogDist = camera.position.z - volFog.mesh.position.z;
-    const fogH = 2 * Math.tan(((camera.fov * Math.PI) / 180) * 0.5) * fogDist;
-    volFog.mesh.scale.set(fogH * camera.aspect * 1.04, fogH * 1.04, 1);
-    volFog.uniforms.uAspect.value = camera.aspect;
+    if (volFog) {
+      const fogDist = camera.position.z - volFog.mesh.position.z;
+      const fogH = 2 * Math.tan(((camera.fov * Math.PI) / 180) * 0.5) * fogDist;
+      volFog.mesh.scale.set(fogH * camera.aspect * 1.04, fogH * 1.04, 1);
+      volFog.uniforms.uAspect.value = camera.aspect;
+    }
 
     updateScrollTarget();
     cacheAnchors();
@@ -1124,19 +1151,26 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
   root.scale.setScalar(initAnchor.scale);
 
   const tempVec = new THREE.Vector3();
+  if (lowPowerMode && volFog) {
+    volFog.mesh.visible = false;
+  }
 
-  function tick(now) {
+  let slowFrames = 0;
+  let onDemandPending = false;
+
+  function renderOnce(now) {
+    const tStart = performance.now();
     const dt = Math.min((now - state.lastNow) / 1000, 0.05);
     state.lastNow = now;
 
-    if (!state.paused) {
+    if (!state.paused && !lowPowerMode) {
       state.time += dt;
     }
 
     emblemUniforms.uTime.value = state.time;
 
     // Frame-rate independent exponential smoothing for 60Hz-144Hz displays.
-    const smooth = (speed) => 1 - Math.exp(-dt * speed);
+    const smooth = (speed) => (lowPowerMode ? 1 : 1 - Math.exp(-dt * speed));
     state.smoothScroll += (state.scrollNorm - state.smoothScroll) * smooth(7.5);
     const s = state.smoothScroll;
     const vh = Math.max(1, window.innerHeight);
@@ -1192,15 +1226,15 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     const dragEase = smooth(8);
     state.dragRotY += (state.targetDragY - state.dragRotY) * dragEase;
     state.dragRotX += (state.targetDragX - state.dragRotX) * dragEase;
-    const idleY = state.paused ? 0 : Math.sin(state.time * 0.38) * 0.18;
-    const idleX = state.paused ? 0 : Math.cos(state.time * 0.28) * 0.07;
+    const idleY = state.paused || lowPowerMode ? 0 : Math.sin(state.time * 0.38) * 0.18;
+    const idleX = state.paused || lowPowerMode ? 0 : Math.cos(state.time * 0.28) * 0.07;
     const mouseTiltY = Number.isFinite(pointerNdc.x) && Math.abs(pointerNdc.x) <= 1 ? pointerNdc.x * 0.14 : 0;
     const mouseTiltX = Number.isFinite(pointerNdc.y) && Math.abs(pointerNdc.y) <= 1 ? -pointerNdc.y * 0.1 : 0;
 
     root.rotation.y = state.dragRotY + scrollRotY + idleY + mouseTiltY;
     root.rotation.x = state.dragRotX + scrollRotX + idleX + mouseTiltX;
 
-    if (!state.paused) {
+    if (!state.paused && !lowPowerMode) {
       seal.outerRing.rotation.z = state.time * 0.09;
       seal.triangle.rotation.z = -state.time * 0.065;
       bgStars.rotation.y = state.time * 0.015;
@@ -1215,13 +1249,14 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     const backdropTone = 1.0 - tToVoid * 0.34;
     const scrollShift = s * 3.4;
 
-    // Drive real-time volumetric Gray Fog smoke shader
-    volFog.uniforms.uTime.value = state.time;
-    volFog.uniforms.uScroll.value = s;
-    volFog.uniforms.uOpacity.value = 1.0 - tToVoid * 0.42;
-    if (Number.isFinite(pointerNdc.x) && Math.abs(pointerNdc.x) <= 1) {
-      volFog.uniforms.uMouse.value.x += ((pointerNdc.x * 0.5 + 0.5) - volFog.uniforms.uMouse.value.x) * smooth(4);
-      volFog.uniforms.uMouse.value.y += ((pointerNdc.y * 0.5 + 0.5) - volFog.uniforms.uMouse.value.y) * smooth(4);
+    if (volFog && volFog.mesh.visible) {
+      volFog.uniforms.uTime.value = state.time;
+      volFog.uniforms.uScroll.value = s;
+      volFog.uniforms.uOpacity.value = 1.0 - tToVoid * 0.42;
+      if (Number.isFinite(pointerNdc.x) && Math.abs(pointerNdc.x) <= 1) {
+        volFog.uniforms.uMouse.value.x += ((pointerNdc.x * 0.5 + 0.5) - volFog.uniforms.uMouse.value.x) * smooth(4);
+        volFog.uniforms.uMouse.value.y += ((pointerNdc.y * 0.5 + 0.5) - volFog.uniforms.uMouse.value.y) * smooth(4);
+      }
     }
 
     for (const f of nebula.fogSprites) {
@@ -1231,13 +1266,11 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     }
 
     for (const sig of nebula.sigils) {
-      // Gently glide horizontally & vertically in parallax as the user scrolls, wrapping cleanly
       const rawY = sig.y + scrollShift * sig.scrollY * 0.45 + Math.sin(state.time * 0.38 + sig.phase) * 0.14;
       const wrappedY = ((((rawY + 4.4) % 8.8) + 8.8) % 8.8) - 4.4;
       sig.sprite.position.x = sig.x + Math.sin(scrollShift * 0.9 + sig.phase) * sig.scrollX + Math.cos(state.time * 0.24 + sig.phase) * 0.12;
       sig.sprite.position.y = wrappedY;
 
-      // Subtle starlight twinkle
       const twinkle = 0.46 + 0.2 * Math.sin(state.time * 1.15 + sig.phase * 2.1);
       sig.sprite.material.opacity = twinkle * backdropTone;
     }
@@ -1273,32 +1306,86 @@ export function initFoolUniverse({ canvas, introSlot, interactionLayer, onSelect
     }
 
     renderer.render(scene, camera);
-    state.rafId = requestAnimationFrame(tick);
+
+    // Graceful fallback when running on slow software CPU WebGL to avoid main-thread blocking.
+    if (!lowPowerMode && performance.now() - tStart > 75) {
+      slowFrames += 1;
+      if (slowFrames >= 3) {
+        lowPowerMode = true;
+        if (volFog) volFog.mesh.visible = false;
+        renderer.setPixelRatio(1);
+      }
+    }
   }
 
-  state.rafId = requestAnimationFrame(tick);
+  function requestLowPowerRender() {
+    if (!lowPowerMode || onDemandPending) return;
+    onDemandPending = true;
+    requestAnimationFrame((now) => {
+      onDemandPending = false;
+      renderOnce(now);
+    });
+  }
+
+  function tick(now) {
+    if (document.hidden) {
+      state.rafId = 0;
+      return;
+    }
+    renderOnce(now);
+    if (!lowPowerMode) {
+      state.rafId = requestAnimationFrame(tick);
+    } else {
+      state.rafId = 0;
+    }
+  }
+
+  const onVisibility = () => {
+    if (!document.hidden && !lowPowerMode && !state.rafId) {
+      state.lastNow = performance.now();
+      state.rafId = requestAnimationFrame(tick);
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibility);
+  window.addEventListener('scroll', requestLowPowerRender, { passive: true });
+  window.addEventListener('resize', requestLowPowerRender, { passive: true });
+  window.addEventListener('pointermove', requestLowPowerRender, { passive: true });
+
+  if (lowPowerMode) {
+    renderOnce(performance.now());
+  } else {
+    state.rafId = requestAnimationFrame(tick);
+  }
 
   return {
     setPaused(paused) {
       state.paused = Boolean(paused);
+      requestLowPowerRender();
     },
     isPaused() {
       return state.paused;
     },
     selectSkill(id) {
       state.selectedId = id;
+      requestLowPowerRender();
     },
     highlightSkill(id) {
       state.hoveredId = id;
+      requestLowPowerRender();
     },
     resetView() {
       state.targetDragY = 0;
       state.targetDragX = 0;
+      requestLowPowerRender();
     },
     destroy() {
       cancelAnimationFrame(state.rafId);
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('scroll', updateScrollTarget);
+      window.removeEventListener('scroll', requestLowPowerRender);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', requestLowPowerRender);
+      window.removeEventListener('pointermove', requestLowPowerRender);
       renderer.dispose();
     },
   };
@@ -1550,13 +1637,22 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     lastNow: performance.now(),
   };
 
+  const studioLowPower = isSoftwareWebGL(renderer);
+
+  function renderStudio() {
+    stageRoot.scale.setScalar(studioLowPower ? 1 : state.scalePop);
+    stageRoot.rotation.y = state.rotY;
+    renderer.render(scene, camera);
+  }
+
   function resize() {
     const rect = canvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
     camera.aspect = rect.width / rect.height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(studioLowPower ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.setSize(rect.width, rect.height, false);
+    if (studioLowPower) renderStudio();
   }
 
   // Pause rendering automatically while scrolled offscreen to keep GPU budget free.
@@ -1594,6 +1690,7 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
   function setMode(mode) {
     state.mode = mode;
     applyModeToAll(mode);
+    if (studioLowPower) renderStudio();
   }
 
   function setModel(name) {
@@ -1602,8 +1699,9 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     Object.entries(models).forEach(([key, grp]) => {
       grp.visible = key === name;
     });
-    state.scalePop = 0.8;
+    state.scalePop = studioLowPower ? 1 : 0.8;
     state.rotY = name === 'character' ? -0.32 : name === 'map' ? 0.52 : state.rotY + 0.5;
+    if (studioLowPower) renderStudio();
   }
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -1616,6 +1714,7 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
     const dx = e.clientX - state.lastX;
     state.lastX = e.clientX;
     state.rotY += dx * 0.012;
+    if (studioLowPower) renderStudio();
   });
 
   window.addEventListener('pointerup', () => {
@@ -1626,6 +1725,10 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
   resize();
 
   function animate(now) {
+    if (document.hidden) {
+      state.rafId = 0;
+      return;
+    }
     const dt = Math.min((now - state.lastNow) / 1000, 0.05);
     state.lastNow = now;
     if (state.inView) {
@@ -1639,14 +1742,16 @@ export function initMiniStudioViewport({ canvas, reducedMotion }) {
         altarOrb.position.y = -0.12 + Math.sin(now * 0.0024) * 0.06;
       }
       state.scalePop += (1 - state.scalePop) * Math.min(1, dt * 8.5);
-      stageRoot.scale.setScalar(state.scalePop);
-      stageRoot.rotation.y = state.rotY;
-      renderer.render(scene, camera);
+      renderStudio();
     }
     state.rafId = requestAnimationFrame(animate);
   }
 
-  state.rafId = requestAnimationFrame(animate);
+  if (studioLowPower) {
+    renderStudio();
+  } else {
+    state.rafId = requestAnimationFrame(animate);
+  }
 
   return {
     setMode,
